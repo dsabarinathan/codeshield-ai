@@ -1,0 +1,358 @@
+{
+  "ai_model": null,
+  "ai_status": "disabled",
+  "categories": [
+    "bugs",
+    "security",
+    "privacy",
+    "quality",
+    "dependencies",
+    "web",
+    "compliance",
+    "threats"
+  ],
+  "category_coverage": {
+    "bugs": "No applicable input",
+    "compliance": "No matches",
+    "dependencies": "No applicable input",
+    "privacy": "1 finding",
+    "quality": "No applicable input",
+    "security": "3 findings",
+    "web": "3 findings"
+  },
+  "completed_agents": [],
+  "coverage": {
+    "website": {
+      "bytes": 65,
+      "cookies": 1,
+      "cookies_without_httponly": 1,
+      "cookies_without_samesite": 1,
+      "cookies_without_secure": 1,
+      "headers": {
+        "content-security-policy": false,
+        "referrer-policy": false,
+        "strict-transport-security": false,
+        "x-content-type-options": false,
+        "x-frame-options": false
+      },
+      "html": true,
+      "mixed_content": 0,
+      "status": 200,
+      "third_party_scripts": 0,
+      "tls_valid": true,
+      "tracking_scripts": 0,
+      "url": "https://sample.test/"
+    }
+  },
+  "created_at": "2026-12-17T02:32:04.029566+00:00",
+  "elapsed_seconds": 0.03,
+  "errors": [],
+  "expected_agents": [],
+  "files_analyzed": 0,
+  "files_discovered": 0,
+  "findings": [
+    {
+      "ai_review": null,
+      "business_impact": "Cookie handling may fall outside the intended session policy.",
+      "category": "security",
+      "confidence": "high",
+      "cwe": "CWE-614",
+      "description": "On this HTTPS response only: 1 Set-Cookie entries lack Secure.",
+      "evidence": "1 Set-Cookie entries lack Secure",
+      "file": null,
+      "future_risk": "Cookie handling may fall outside the intended session policy.",
+      "id": "CS-001",
+      "line": null,
+      "origin": "rule",
+      "owasp": "A02",
+      "recommendation": "Check cookie purpose and apply Secure where appropriate.",
+      "rule": "cookies_without_secure",
+      "severity": "medium",
+      "snippet": null,
+      "source": "website",
+      "status": "observed",
+      "suggested_fix": null,
+      "title": "Cookie without Secure",
+      "url": "https://sample.test/"
+    },
+    {
+      "ai_review": null,
+      "business_impact": "Cookie handling may fall outside the intended session policy.",
+      "category": "security",
+      "confidence": "high",
+      "cwe": "CWE-1004",
+      "description": "On this HTTPS response only: 1 Set-Cookie entries lack HttpOnly.",
+      "evidence": "1 Set-Cookie entries lack HttpOnly",
+      "file": null,
+      "future_risk": "Cookie handling may fall outside the intended session policy.",
+      "id": "CS-002",
+      "line": null,
+      "origin": "rule",
+      "owasp": "A02",
+      "recommendation": "Check cookie purpose and apply HttpOnly where appropriate.",
+      "rule": "cookies_without_httponly",
+      "severity": "medium",
+      "snippet": null,
+      "source": "website",
+      "status": "observed",
+      "suggested_fix": null,
+      "title": "Cookie without HttpOnly",
+      "url": "https://sample.test/"
+    },
+    {
+      "ai_review": null,
+      "business_impact": "Cookie handling may fall outside the intended session policy.",
+      "category": "security",
+      "confidence": "high",
+      "cwe": "CWE-1275",
+      "description": "On this HTTPS response only: 1 Set-Cookie entries lack SameSite.",
+      "evidence": "1 Set-Cookie entries lack SameSite",
+      "file": null,
+      "future_risk": "Cookie handling may fall outside the intended session policy.",
+      "id": "CS-003",
+      "line": null,
+      "origin": "rule",
+      "owasp": "A01",
+      "recommendation": "Check cookie purpose and apply SameSite where appropriate.",
+      "rule": "cookies_without_samesite",
+      "severity": "medium",
+      "snippet": null,
+      "source": "website",
+      "status": "observed",
+      "suggested_fix": null,
+      "title": "Cookie without SameSite",
+      "url": "https://sample.test/"
+    },
+    {
+      "ai_review": null,
+      "business_impact": "Unexpected page content may have broader permissions.",
+      "category": "web",
+      "confidence": "high",
+      "cwe": "CWE-1021",
+      "description": "On this HTTPS response only: Content-Security-Policy header absent.",
+      "evidence": "Content-Security-Policy header absent",
+      "file": null,
+      "future_risk": "Unexpected page content may have broader permissions.",
+      "id": "CS-004",
+      "line": null,
+      "origin": "rule",
+      "owasp": "A02",
+      "recommendation": "Start with a report-only policy, then enforce trusted content sources.",
+      "rule": "absent_content-security-policy",
+      "severity": "low",
+      "snippet": null,
+      "source": "website",
+      "status": "observed",
+      "suggested_fix": null,
+      "title": "Missing Content-Security-Policy",
+      "url": "https://sample.test/"
+    },
+    {
+      "ai_review": null,
+      "business_impact": "Returning browsers may still attempt plaintext connections.",
+      "category": "web",
+      "confidence": "high",
+      "cwe": "CWE-319",
+      "description": "On this HTTPS response only: Strict-Transport-Security header absent.",
+      "evidence": "Strict-Transport-Security header absent",
+      "file": null,
+      "future_risk": "Returning browsers may still attempt plaintext connections.",
+      "id": "CS-005",
+      "line": null,
+      "origin": "rule",
+      "owasp": "A02",
+      "recommendation": "Confirm full HTTPS support and roll out an HSTS policy.",
+      "rule": "absent_strict-transport-security",
+      "severity": "low",
+      "snippet": null,
+      "source": "website",
+      "status": "observed",
+      "suggested_fix": null,
+      "title": "Missing Strict-Transport-Security",
+      "url": "https://sample.test/"
+    },
+    {
+      "ai_review": null,
+      "business_impact": "Browsers may interpret files differently than intended.",
+      "category": "web",
+      "confidence": "high",
+      "cwe": "CWE-16",
+      "description": "On this HTTPS response only: X-Content-Type-Options header absent.",
+      "evidence": "X-Content-Type-Options header absent",
+      "file": null,
+      "future_risk": "Browsers may interpret files differently than intended.",
+      "id": "CS-006",
+      "line": null,
+      "origin": "rule",
+      "owasp": "A02",
+      "recommendation": "Serve accurate MIME types and add X-Content-Type-Options: nosniff.",
+      "rule": "absent_x-content-type-options",
+      "severity": "low",
+      "snippet": null,
+      "source": "website",
+      "status": "observed",
+      "suggested_fix": null,
+      "title": "Missing X-Content-Type-Options",
+      "url": "https://sample.test/"
+    },
+    {
+      "ai_review": null,
+      "business_impact": "Referrer sharing depends on browser defaults.",
+      "category": "privacy",
+      "confidence": "high",
+      "cwe": "CWE-200",
+      "description": "On this HTTPS response only: Referrer-Policy header absent.",
+      "evidence": "Referrer-Policy header absent",
+      "file": null,
+      "future_risk": "Referrer sharing depends on browser defaults.",
+      "id": "CS-007",
+      "line": null,
+      "origin": "rule",
+      "owasp": "A02",
+      "recommendation": "Set an explicit policy such as strict-origin-when-cross-origin.",
+      "rule": "absent_referrer-policy",
+      "severity": "low",
+      "snippet": null,
+      "source": "website",
+      "status": "observed",
+      "suggested_fix": null,
+      "title": "Missing Referrer-Policy",
+      "url": "https://sample.test/"
+    }
+  ],
+  "incomplete": false,
+  "mode": "website",
+  "progress": 100,
+  "scan_id": "dc328420d2264df98ff58ec3ee4e03e9",
+  "stage": "report_generated",
+  "status": "completed",
+  "threats": [
+    {
+      "assets": [
+        "https://sample.test/"
+      ],
+      "confidence": "low",
+      "consequences": "Cookie handling may fall outside the intended session policy.",
+      "controls": "Check cookie purpose and apply Secure where appropriate.",
+      "finding_ids": [
+        "CS-001"
+      ],
+      "impact": "If a sensitive cookie travels over an unencrypted connection, someone else could gain access to a user session.",
+      "likelihood": "medium",
+      "monitor": "Unexpected session changes and account recovery requests.",
+      "name": "Session confidentiality loss",
+      "origin": "rule",
+      "review": "Confirm which cookies identify users and whether HTTPS is enforced throughout.",
+      "severity": "medium"
+    },
+    {
+      "assets": [
+        "https://sample.test/"
+      ],
+      "confidence": "low",
+      "consequences": "Cookie handling may fall outside the intended session policy.",
+      "controls": "Check cookie purpose and apply HttpOnly where appropriate.",
+      "finding_ids": [
+        "CS-002"
+      ],
+      "impact": "If browser scripts can read a sensitive session cookie, a compromised script could expose account data.",
+      "likelihood": "medium",
+      "monitor": "Unrecognized sessions and changes to approved browser scripts.",
+      "name": "Unintended access to session data",
+      "origin": "rule",
+      "review": "Check whether this cookie holds session data and whether scripts genuinely need access.",
+      "severity": "medium"
+    },
+    {
+      "assets": [
+        "https://sample.test/"
+      ],
+      "confidence": "low",
+      "consequences": "Cookie handling may fall outside the intended session policy.",
+      "controls": "Check cookie purpose and apply SameSite where appropriate.",
+      "finding_ids": [
+        "CS-003"
+      ],
+      "impact": "If a browser sends a session cookie across sites and independent request checks are absent, an unwanted account change could occur.",
+      "likelihood": "medium",
+      "monitor": "Disputed account changes and unusual request validation failures.",
+      "name": "Unintended account changes",
+      "origin": "rule",
+      "review": "Confirm browser defaults, cookie purpose and server-side request validation.",
+      "severity": "medium"
+    },
+    {
+      "assets": [
+        "https://sample.test/"
+      ],
+      "confidence": "low",
+      "consequences": "Unexpected page content may have broader permissions.",
+      "controls": "Start with a report-only policy, then enforce trusted content sources.",
+      "finding_ids": [
+        "CS-004"
+      ],
+      "impact": "If an untrusted script reaches a page, it could alter what customers see or expose information they enter.",
+      "likelihood": "low",
+      "monitor": "Unexpected script changes and content policy reports.",
+      "name": "Unauthorized changes to page content",
+      "origin": "rule",
+      "review": "Review approved script sources and any equivalent controls. Header absence alone cannot establish script injection.",
+      "severity": "low"
+    },
+    {
+      "assets": [
+        "https://sample.test/"
+      ],
+      "confidence": "low",
+      "consequences": "Returning browsers may still attempt plaintext connections.",
+      "controls": "Confirm full HTTPS support and roll out an HSTS policy.",
+      "finding_ids": [
+        "CS-005"
+      ],
+      "impact": "If a visitor connects over plaintext, content or personal information could be exposed in transit.",
+      "likelihood": "low",
+      "monitor": "Plaintext requests and unexpected transport downgrades.",
+      "name": "Loss of connection privacy",
+      "origin": "rule",
+      "review": "Confirm HTTPS enforcement, inherited policies and browser preload coverage.",
+      "severity": "low"
+    },
+    {
+      "assets": [
+        "https://sample.test/"
+      ],
+      "confidence": "low",
+      "consequences": "Browsers may interpret files differently than intended.",
+      "controls": "Serve accurate MIME types and add X-Content-Type-Options: nosniff.",
+      "finding_ids": [
+        "CS-006"
+      ],
+      "impact": "If a response has an incorrect media type, a browser could treat data as active content.",
+      "likelihood": "low",
+      "monitor": "Media type mismatches and browser resource warnings.",
+      "name": "Unexpected browser content handling",
+      "origin": "rule",
+      "review": "Review served media types and controls for user-provided files.",
+      "severity": "low"
+    },
+    {
+      "assets": [
+        "https://sample.test/"
+      ],
+      "confidence": "low",
+      "consequences": "Referrer sharing depends on browser defaults.",
+      "controls": "Set an explicit policy such as strict-origin-when-cross-origin.",
+      "finding_ids": [
+        "CS-007"
+      ],
+      "impact": "If URLs contain sensitive information, referrer sharing could disclose it beyond the intended audience.",
+      "likelihood": "low",
+      "monitor": "Unexpected sharing of sensitive URL fields in privacy reviews.",
+      "name": "Disclosure of browsing details",
+      "origin": "rule",
+      "review": "Review browser defaults and whether pages include private identifiers in URLs.",
+      "severity": "low"
+    }
+  ],
+  "warnings": []
+}

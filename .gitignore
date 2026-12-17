@@ -1,3 +1,25 @@
+# CodeShield AI
+**/.env
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/node_modules/
+**/dist/
+*.log
+*.pyc
+
+# Local build output and working notes (not part of the project)
+release/
+build/
+.claude/
+GPT_WORK.md
+ISSUES.md
+ISSUES_CODEX.md
+AUTHOR_REVIEW.md
+CodeShield_AI.md
+evidence/codex-keyless-review.md
+
+# Python template (from repository creation)
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

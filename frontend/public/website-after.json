@@ -1,0 +1,62 @@
+{
+  "ai_model": null,
+  "ai_status": "disabled",
+  "categories": [
+    "bugs",
+    "security",
+    "privacy",
+    "quality",
+    "dependencies",
+    "web",
+    "compliance",
+    "threats"
+  ],
+  "category_coverage": {
+    "bugs": "No applicable input",
+    "compliance": "No matches",
+    "dependencies": "No applicable input",
+    "privacy": "No matches",
+    "quality": "No applicable input",
+    "security": "No matches",
+    "web": "No matches"
+  },
+  "completed_agents": [],
+  "coverage": {
+    "website": {
+      "bytes": 65,
+      "cookies": 1,
+      "cookies_without_httponly": 0,
+      "cookies_without_samesite": 0,
+      "cookies_without_secure": 0,
+      "headers": {
+        "content-security-policy": true,
+        "referrer-policy": true,
+        "strict-transport-security": true,
+        "x-content-type-options": true,
+        "x-frame-options": false
+      },
+      "html": true,
+      "mixed_content": 0,
+      "status": 200,
+      "third_party_scripts": 0,
+      "tls_valid": true,
+      "tracking_scripts": 0,
+      "url": "https://sample.test/"
+    }
+  },
+  "created_at": "2026-12-17T02:32:04.091771+00:00",
+  "elapsed_seconds": 0.02,
+  "errors": [],
+  "expected_agents": [],
+  "files_analyzed": 0,
+  "files_discovered": 0,
+  "findings": [],
+  "incomplete": false,
+  "mode": "website",
+  "progress": 100,
+  "scan_id": "9b2af9b672aa4b40b6576ae074277502",
+  "stage": "report_generated",
+  "status": "completed",
+  "threats": [],
+  "warnings": []
+}

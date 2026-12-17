@@ -1,0 +1,263 @@
+{
+ "target": "https://www.honeys-onlineshop.com/",
+ "categories": [
+  "bugs",
+  "security",
+  "privacy",
+  "quality",
+  "dependencies",
+  "web",
+  "compliance",
+  "threats"
+ ],
+ "findings": [
+  {
+   "id": "CS-001",
+   "rule": "absent_content-security-policy",
+   "title": "Missing Content-Security-Policy",
+   "category": "web",
+   "severity": "low",
+   "confidence": "high",
+   "source": "website",
+   "file": null,
+   "line": null,
+   "url": "https://www.honeys-onlineshop.com/shop/default.aspx",
+   "business_impact": "Unexpected page content may have broader permissions.",
+   "recommendation": "Start with a report-only policy, then enforce trusted content sources."
+  },
+  {
+   "id": "CS-002",
+   "rule": "absent_strict-transport-security",
+   "title": "Missing Strict-Transport-Security",
+   "category": "web",
+   "severity": "low",
+   "confidence": "high",
+   "source": "website",
+   "file": null,
+   "line": null,
+   "url": "https://www.honeys-onlineshop.com/shop/default.aspx",
+   "business_impact": "Returning browsers may still attempt plaintext connections.",
+   "recommendation": "Confirm full HTTPS support and roll out an HSTS policy."
+  },
+  {
+   "id": "CS-003",
+   "rule": "absent_x-content-type-options",
+   "title": "Missing X-Content-Type-Options",
+   "category": "web",
+   "severity": "low",
+   "confidence": "high",
+   "source": "website",
+   "file": null,
+   "line": null,
+   "url": "https://www.honeys-onlineshop.com/shop/default.aspx",
+   "business_impact": "Browsers may interpret files differently than intended.",
+   "recommendation": "Serve accurate MIME types and add X-Content-Type-Options: nosniff."
+  },
+  {
+   "id": "CS-004",
+   "rule": "third_party_scripts",
+   "title": "External scripts referenced",
+   "category": "privacy",
+   "severity": "informational",
+   "confidence": "high",
+   "source": "website",
+   "file": null,
+   "line": null,
+   "url": "https://www.honeys-onlineshop.com/shop/default.aspx",
+   "business_impact": "External providers may receive visitor metadata.",
+   "recommendation": "Review provider permissions, data sharing and retention."
+  }
+ ],
+ "threats": [
+  {
+   "review": "Review approved script sources and any equivalent controls. Header absence alone cannot establish script injection.",
+   "monitor": "Unexpected script changes and content policy reports.",
+   "name": "Unauthorized changes to page content",
+   "finding_ids": [
+    "CS-001"
+   ],
+   "assets": [
+    "https://www.honeys-onlineshop.com/shop/default.aspx"
+   ],
+   "likelihood": "low",
+   "impact": "If an untrusted script reaches a page, it could alter what customers see or expose information they enter.",
+   "consequences": "Unexpected page content may have broader permissions.",
+   "controls": "Start with a report-only policy, then enforce trusted content sources.",
+   "confidence": "low",
+   "severity": "low",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm HTTPS enforcement, inherited policies and browser preload coverage.",
+   "monitor": "Plaintext requests and unexpected transport downgrades.",
+   "name": "Loss of connection privacy",
+   "finding_ids": [
+    "CS-002"
+   ],
+   "assets": [
+    "https://www.honeys-onlineshop.com/shop/default.aspx"
+   ],
+   "likelihood": "low",
+   "impact": "If a visitor connects over plaintext, content or personal information could be exposed in transit.",
+   "consequences": "Returning browsers may still attempt plaintext connections.",
+   "controls": "Confirm full HTTPS support and roll out an HSTS policy.",
+   "confidence": "low",
+   "severity": "low",
+   "origin": "rule"
+  },
+  {
+   "review": "Review served media types and controls for user-provided files.",
+   "monitor": "Media type mismatches and browser resource warnings.",
+   "name": "Unexpected browser content handling",
+   "finding_ids": [
+    "CS-003"
+   ],
+   "assets": [
+    "https://www.honeys-onlineshop.com/shop/default.aspx"
+   ],
+   "likelihood": "low",
+   "impact": "If a response has an incorrect media type, a browser could treat data as active content.",
+   "consequences": "Browsers may interpret files differently than intended.",
+   "controls": "Serve accurate MIME types and add X-Content-Type-Options: nosniff.",
+   "confidence": "low",
+   "severity": "low",
+   "origin": "rule"
+  },
+  {
+   "review": "A script reference alone does not establish compromise. Review supplier approvals and integrity controls.",
+   "monitor": "Changes to approved script origins and vendor incident notices.",
+   "name": "Third-party script incident",
+   "finding_ids": [
+    "CS-004"
+   ],
+   "assets": [
+    "https://www.honeys-onlineshop.com/shop/default.aspx"
+   ],
+   "likelihood": "low",
+   "impact": "If an approved provider delivers a compromised update, visitors could see misleading content or lose data privacy.",
+   "consequences": "External providers may receive visitor metadata.",
+   "controls": "Review provider permissions, data sharing and retention.",
+   "confidence": "low",
+   "severity": "informational",
+   "origin": "rule"
+  }
+ ],
+ "answers": [
+  {
+   "agent": "Test planning",
+   "ids": [
+    "CS-001",
+    "CS-002",
+    "CS-003",
+    "CS-004"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-001",
+      "scenario": "Request a page from a local test server or load a recorded response fixture. Inspect the response headers.",
+      "expected_result": "The response includes a Content-Security-Policy header with a non-empty policy."
+     },
+     {
+      "finding_id": "CS-002",
+      "scenario": "Request a page over a local test server configured for secure transport, or load a recorded response fixture. Inspect the response headers.",
+      "expected_result": "The response includes a Strict-Transport-Security header with a positive max-age value."
+     },
+     {
+      "finding_id": "CS-003",
+      "scenario": "Request a page from a local test server or load a recorded response fixture. Inspect the response headers.",
+      "expected_result": "The response includes an X-Content-Type-Options header with the value nosniff."
+     },
+     {
+      "finding_id": "CS-004",
+      "scenario": "Parse a saved HTML fixture of the page and list every script source that points to a different origin. Compare the list to an approved allowlist fixture.",
+      "expected_result": "Every external script source is on the allowlist, and no unlisted third-party origin appears."
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Website review",
+   "ids": [
+    "CS-001",
+    "CS-002",
+    "CS-003"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-001",
+      "assessment": "The page response had no Content-Security-Policy header, so browsers do not limit which script sources may run. This makes the impact of any cross-site scripting flaw larger.",
+      "preventive_control": "Deploy Content-Security-Policy-Report-Only first, then enforce default-src 'self' with explicit script sources and no 'unsafe-inline'. Re-scan after deployment to confirm the header is present.",
+      "likelihood": "low"
+     },
+     {
+      "finding_id": "CS-002",
+      "assessment": "The response had no Strict-Transport-Security header, so browsers may be downgraded to plain HTTP on later visits. This leaves a transport protection missing.",
+      "preventive_control": "Send Strict-Transport-Security with max-age of at least 15552000, adding includeSubDomains once all subdomains serve HTTPS. Re-scan after deployment to confirm.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-003",
+      "assessment": "The response had no X-Content-Type-Options header, so browsers may sniff content types and treat files as a different type than intended. This is a minor hardening gap.",
+      "preventive_control": "Add the header X-Content-Type-Options with the value nosniff on all responses. Re-scan after deployment to confirm.",
+      "likelihood": "low"
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Privacy review",
+   "ids": [
+    "CS-004"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-004",
+      "assessment": "Visitor data may be sent to external vendors through third-party scripts. The vendor list and what each one receives are not yet clear.",
+      "preventive_control": "List each vendor, load only the scripts that are needed, and add Subresource Integrity to those that remain.",
+      "likelihood": "low"
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Threat assessment",
+   "ids": [
+    "CS-001",
+    "CS-002",
+    "CS-003",
+    "CS-004"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-001",
+      "assessment": "If the site lacks a content security policy and a script injection flaw appears later, then defacement or fraud could harm customer trust. This is a defense-in-depth gap rather than a direct flaw.",
+      "preventive_control": "Adopt a restrictive content security policy, first in report-only mode, and monitor its violation reports.",
+      "likelihood": "low"
+     },
+     {
+      "finding_id": "CS-002",
+      "assessment": "If browsers can be made to use unencrypted connections, then session or account data could be intercepted on untrusted networks, causing churn and incident-response cost. This needs a network foothold, so it is unlikely.",
+      "preventive_control": "Enable strict transport security with a long lifetime after confirming all subdomains support encryption.",
+      "likelihood": "low"
+     },
+     {
+      "finding_id": "CS-003",
+      "assessment": "If browsers guess content types for served files, then user-supplied content could be treated as executable, enabling defacement or fraud. This is a minor hardening gap.",
+      "preventive_control": "Send the no-sniff content type header on all responses and serve files with correct types.",
+      "likelihood": "low"
+     },
+     {
+      "finding_id": "CS-004",
+      "assessment": "If a third-party script provider is compromised or changes its code, then visitors could face data theft or defacement, hurting customer trust. Exposure depends on what the scripts can access.",
+      "preventive_control": "Keep an inventory of third-party scripts, remove unneeded ones, and use integrity checks where possible.",
+      "likelihood": "low"
+     }
+    ]
+   }
+  }
+ ]
+}

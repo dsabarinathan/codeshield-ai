@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" fill="none">
+<defs>
+<linearGradient id="edge" x2="1" y2="1"><stop stop-color="#adffff"/><stop offset=".5" stop-color="#31dcfa"/><stop offset="1" stop-color="#1575fa"/></linearGradient>
+<linearGradient id="glass" x2=".9" y2=".7"><stop stop-color="#198ead"/><stop offset="1" stop-color="#072144"/></linearGradient>
+<pattern id="mesh" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 0L40 20M40 0L0 20" stroke="#249cca" opacity=".32" stroke-width=".55"/></pattern>
+<filter id="glow" x="-60%" width="220%" y="-60%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+<path id="plate" d="M82 105Q78 102 82 100L155 67Q160 65 165 67L238 100Q242 102 238 105L165 139Q160 141 155 139Z"/>
+<path id="shield" d="M160 12Q179 24 202 26V60Q202 93 160 114Q118 93 118 60V26Q141 24 160 12Z"/>
+</defs>
+<path fill="url(#mesh)" d="M0 0h320v160H0z"/>
+<g stroke="#26bfd9" stroke-width=".9"><path d="M0 30L120 90M320 30L200 90M20 140L100 100M300 140L220 100"/><g fill="#7dfbff"><circle cx="64" cy="62" r="2"/><circle cx="275" cy="52.5" r="2"/><circle cx="52" cy="124" r="2"/><circle cx="260" cy="120" r="2"/></g>
+<use href="#plate" y="13" fill="#0d2847" opacity=".65"/><use href="#plate" y="7" fill="#0e4564"/><use href="#plate" fill="url(#glass)" stroke="url(#edge)"/></g>
+<use href="#shield" stroke="#00eaff" stroke-width="9" filter="url(#glow)" opacity=".45"/>
+<use href="#shield" stroke="url(#edge)" stroke-width="2.5" fill="url(#glass)"/>
+<use href="#shield" stroke="#6efeff" transform="translate(25.6 10.08) scale(.84)"/>
+<path d="M160 19V105Q196 85 196 60V32Z" fill="#168ad4" opacity=".35"/>
+<path d="M142 61L155 74L179 48" stroke="#bcffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

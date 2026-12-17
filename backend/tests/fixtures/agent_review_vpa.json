@@ -1,0 +1,1794 @@
+{
+ "target": "ryanmcmorrowsnyk/vulnerable-python-app",
+ "categories": [
+  "bugs",
+  "security",
+  "privacy",
+  "quality",
+  "dependencies",
+  "web",
+  "compliance",
+  "threats"
+ ],
+ "findings": [
+  {
+   "id": "CS-001",
+   "rule": "command_injection",
+   "title": "OS command injection",
+   "category": "security",
+   "severity": "critical",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 92,
+   "url": null,
+   "business_impact": "Attackers could run arbitrary commands on the server.",
+   "recommendation": "Avoid shell=True. Pass an argument list and validate input against an allowlist."
+  },
+  {
+   "id": "CS-002",
+   "rule": "code_injection",
+   "title": "Code injection via eval/exec",
+   "category": "security",
+   "severity": "critical",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 152,
+   "url": null,
+   "business_impact": "Attackers could execute arbitrary Python on the server.",
+   "recommendation": "Remove eval/exec. Use ast.literal_eval or a purpose-built parser."
+  },
+  {
+   "id": "CS-003",
+   "rule": "insecure_deserialization",
+   "title": "Insecure deserialization",
+   "category": "security",
+   "severity": "critical",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 163,
+   "url": null,
+   "business_impact": "Crafted payloads execute arbitrary code during deserialization.",
+   "recommendation": "Use JSON or yaml.safe_load for untrusted data. Sign and verify any serialized state."
+  },
+  {
+   "id": "CS-004",
+   "rule": "insecure_deserialization",
+   "title": "Insecure deserialization",
+   "category": "security",
+   "severity": "critical",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 203,
+   "url": null,
+   "business_impact": "Crafted payloads execute arbitrary code during deserialization.",
+   "recommendation": "Use JSON or yaml.safe_load for untrusted data. Sign and verify any serialized state."
+  },
+  {
+   "id": "CS-005",
+   "rule": "hardcoded_secret",
+   "title": "Hardcoded secret or credential",
+   "category": "security",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 24,
+   "url": null,
+   "business_impact": "Anyone with repository access, or a leaked copy, gets working credentials.",
+   "recommendation": "Move the value to a secret manager or environment variable, rotate it, and purge it from history."
+  },
+  {
+   "id": "CS-006",
+   "rule": "hardcoded_secret",
+   "title": "Hardcoded secret or credential",
+   "category": "security",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 25,
+   "url": null,
+   "business_impact": "Anyone with repository access, or a leaked copy, gets working credentials.",
+   "recommendation": "Move the value to a secret manager or environment variable, rotate it, and purge it from history."
+  },
+  {
+   "id": "CS-007",
+   "rule": "hardcoded_secret",
+   "title": "Hardcoded secret or credential",
+   "category": "security",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 26,
+   "url": null,
+   "business_impact": "Anyone with repository access, or a leaked copy, gets working credentials.",
+   "recommendation": "Move the value to a secret manager or environment variable, rotate it, and purge it from history."
+  },
+  {
+   "id": "CS-008",
+   "rule": "hardcoded_secret",
+   "title": "Hardcoded secret or credential",
+   "category": "security",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 27,
+   "url": null,
+   "business_impact": "Anyone with repository access, or a leaked copy, gets working credentials.",
+   "recommendation": "Move the value to a secret manager or environment variable, rotate it, and purge it from history."
+  },
+  {
+   "id": "CS-009",
+   "rule": "sql_dynamic",
+   "title": "Dynamically built SQL statement",
+   "category": "security",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 75,
+   "url": null,
+   "business_impact": "If any part is attacker-controlled, the query can be rewritten.",
+   "recommendation": "Use bound parameters for every value."
+  },
+  {
+   "id": "CS-010",
+   "rule": "path_traversal",
+   "title": "Path traversal",
+   "category": "security",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 104,
+   "url": null,
+   "business_impact": "Attackers can read or overwrite files outside the intended folder using ../ sequences.",
+   "recommendation": "Use werkzeug.utils.safe_join or resolve the path and confirm it stays within the base directory."
+  },
+  {
+   "id": "CS-011",
+   "rule": "reflected_xss",
+   "title": "Reflected cross-site scripting",
+   "category": "security",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 132,
+   "url": null,
+   "business_impact": "Attackers can run scripts in a victim's browser and steal sessions or data.",
+   "recommendation": "Render through an auto-escaping template or escape with markupsafe.escape."
+  },
+  {
+   "id": "CS-012",
+   "rule": "ssrf",
+   "title": "Server-side request forgery",
+   "category": "security",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 141,
+   "url": null,
+   "business_impact": "Attackers can reach internal services and cloud metadata endpoints through the server.",
+   "recommendation": "Allowlist destination hosts, block private and link-local ranges, and disable redirects."
+  },
+  {
+   "id": "CS-013",
+   "rule": "missing_authorization",
+   "title": "Privileged route without an authorization check",
+   "category": "security",
+   "severity": "high",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 170,
+   "url": null,
+   "business_impact": "Any visitor could reach administrative data or actions.",
+   "recommendation": "Require authentication and a role check (decorator or middleware) on every privileged route."
+  },
+  {
+   "id": "CS-014",
+   "rule": "idor",
+   "title": "Possible insecure direct object reference",
+   "category": "security",
+   "severity": "high",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 178,
+   "url": null,
+   "business_impact": "Users could view or change other customers' records by changing the id.",
+   "recommendation": "Scope the query to the current user (WHERE id=? AND user_id=?) or check ownership before returning data."
+  },
+  {
+   "id": "CS-015",
+   "rule": "xxe",
+   "title": "XML parsed without hardening",
+   "category": "security",
+   "severity": "high",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 192,
+   "url": null,
+   "business_impact": "Entity expansion can cause denial of service or, with lxml, read local files.",
+   "recommendation": "Use defusedxml or disable entity resolution and DTDs."
+  },
+  {
+   "id": "CS-016",
+   "rule": "sensitive_data_exposure",
+   "title": "Secrets or environment returned in a response",
+   "category": "security",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 223,
+   "url": null,
+   "business_impact": "Anyone calling the endpoint can read keys and passwords.",
+   "recommendation": "Remove the endpoint or return only non-sensitive status data."
+  },
+  {
+   "id": "CS-017",
+   "rule": "leaked_credential",
+   "title": "Credential pattern found in file",
+   "category": "security",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 270,
+   "url": null,
+   "business_impact": "Live credentials in a repository are routinely harvested by automated scanners within minutes.",
+   "recommendation": "Revoke and rotate the credential now, remove it from git history, and add secret scanning to CI."
+  },
+  {
+   "id": "CS-018",
+   "rule": "vulnerable_dependency",
+   "title": "Dependency version with known vulnerabilities",
+   "category": "dependencies",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "requirements.txt",
+   "line": 5,
+   "url": null,
+   "business_impact": "Publicly documented exploits may apply to this application.",
+   "recommendation": "Upgrade to at least the fixed version and run pip-audit / npm audit in CI."
+  },
+  {
+   "id": "CS-019",
+   "rule": "vulnerable_dependency",
+   "title": "Dependency version with known vulnerabilities",
+   "category": "dependencies",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "requirements.txt",
+   "line": 6,
+   "url": null,
+   "business_impact": "Publicly documented exploits may apply to this application.",
+   "recommendation": "Upgrade to at least the fixed version and run pip-audit / npm audit in CI."
+  },
+  {
+   "id": "CS-020",
+   "rule": "vulnerable_dependency",
+   "title": "Dependency version with known vulnerabilities",
+   "category": "dependencies",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "requirements.txt",
+   "line": 7,
+   "url": null,
+   "business_impact": "Publicly documented exploits may apply to this application.",
+   "recommendation": "Upgrade to at least the fixed version and run pip-audit / npm audit in CI."
+  },
+  {
+   "id": "CS-021",
+   "rule": "vulnerable_dependency",
+   "title": "Dependency version with known vulnerabilities",
+   "category": "dependencies",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "requirements.txt",
+   "line": 17,
+   "url": null,
+   "business_impact": "Publicly documented exploits may apply to this application.",
+   "recommendation": "Upgrade to at least the fixed version and run pip-audit / npm audit in CI."
+  },
+  {
+   "id": "CS-022",
+   "rule": "vulnerable_dependency",
+   "title": "Dependency version with known vulnerabilities",
+   "category": "dependencies",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "requirements.txt",
+   "line": 39,
+   "url": null,
+   "business_impact": "Publicly documented exploits may apply to this application.",
+   "recommendation": "Upgrade to at least the fixed version and run pip-audit / npm audit in CI."
+  },
+  {
+   "id": "CS-023",
+   "rule": "vulnerable_dependency",
+   "title": "Dependency version with known vulnerabilities",
+   "category": "dependencies",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "requirements.txt",
+   "line": 44,
+   "url": null,
+   "business_impact": "Publicly documented exploits may apply to this application.",
+   "recommendation": "Upgrade to at least the fixed version and run pip-audit / npm audit in CI."
+  },
+  {
+   "id": "CS-024",
+   "rule": "vulnerable_dependency",
+   "title": "Dependency version with known vulnerabilities",
+   "category": "dependencies",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "requirements.txt",
+   "line": 71,
+   "url": null,
+   "business_impact": "Publicly documented exploits may apply to this application.",
+   "recommendation": "Upgrade to at least the fixed version and run pip-audit / npm audit in CI."
+  },
+  {
+   "id": "CS-025",
+   "rule": "vulnerable_dependency",
+   "title": "Dependency version with known vulnerabilities",
+   "category": "dependencies",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "requirements.txt",
+   "line": 159,
+   "url": null,
+   "business_impact": "Publicly documented exploits may apply to this application.",
+   "recommendation": "Upgrade to at least the fixed version and run pip-audit / npm audit in CI."
+  },
+  {
+   "id": "CS-026",
+   "rule": "debug_mode",
+   "title": "Debug mode enabled in source",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 30,
+   "url": null,
+   "business_impact": "Debug pages reveal internals and the Werkzeug console can execute code.",
+   "recommendation": "Default debugging to false and set it from the environment only in development."
+  },
+  {
+   "id": "CS-027",
+   "rule": "no_login_rate_limit",
+   "title": "Login without brute-force protection",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 70,
+   "url": null,
+   "business_impact": "Passwords can be guessed or stuffed from breached lists at high speed.",
+   "recommendation": "Add rate limiting (for example Flask-Limiter), lockout with backoff and MFA."
+  },
+  {
+   "id": "CS-028",
+   "rule": "unrestricted_upload",
+   "title": "File upload without type validation",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 124,
+   "url": null,
+   "business_impact": "Attackers can upload scripts or oversized files, leading to stored XSS, malware hosting or code execution.",
+   "recommendation": "Allowlist extensions and MIME types, cap size, and store outside the web root with random names."
+  },
+  {
+   "id": "CS-029",
+   "rule": "mass_assignment",
+   "title": "Mass assignment from request body",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 212,
+   "url": null,
+   "business_impact": "Users can set fields such as role, is_admin or balance.",
+   "recommendation": "Copy an explicit allowlist of fields, or use a schema that rejects unknown fields."
+  },
+  {
+   "id": "CS-030",
+   "rule": "insecure_random",
+   "title": "Predictable random value for a security token",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 238,
+   "url": null,
+   "business_impact": "These generators are predictable and tokens can be guessed.",
+   "recommendation": "Use secrets.token_urlsafe in Python or crypto.randomUUID/getRandomValues in JavaScript."
+  },
+  {
+   "id": "CS-031",
+   "rule": "open_redirect",
+   "title": "Open redirect",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 246,
+   "url": null,
+   "business_impact": "Attackers can use the trusted domain to send users to phishing pages.",
+   "recommendation": "Redirect only to relative paths or an allowlist of hosts."
+  },
+  {
+   "id": "CS-032",
+   "rule": "regex_dos",
+   "title": "Regular expression vulnerable to ReDoS",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 263,
+   "url": null,
+   "business_impact": "Crafted input can cause catastrophic backtracking and tie up CPU.",
+   "recommendation": "Rewrite without nested quantifiers, bound input length, or use a linear-time regex engine."
+  },
+  {
+   "id": "CS-033",
+   "rule": "stack_trace_exposure",
+   "title": "Stack trace returned to clients",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 274,
+   "url": null,
+   "business_impact": "Internal paths, library versions and logic help attackers plan further attacks.",
+   "recommendation": "Log tracebacks server-side and return a generic error with a correlation id."
+  },
+  {
+   "id": "CS-034",
+   "rule": "stack_trace_exposure",
+   "title": "Stack trace returned to clients",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 288,
+   "url": null,
+   "business_impact": "Internal paths, library versions and logic help attackers plan further attacks.",
+   "recommendation": "Log tracebacks server-side and return a generic error with a correlation id."
+  },
+  {
+   "id": "CS-035",
+   "rule": "debug_mode",
+   "title": "Debug mode enabled in source",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 296,
+   "url": null,
+   "business_impact": "Debug pages reveal internals and the Werkzeug console can execute code.",
+   "recommendation": "Default debugging to false and set it from the environment only in development."
+  },
+  {
+   "id": "CS-036",
+   "rule": "vulnerable_dependency",
+   "title": "Dependency version with known vulnerabilities",
+   "category": "dependencies",
+   "severity": "medium",
+   "confidence": "high",
+   "source": "github",
+   "file": "requirements.txt",
+   "line": 8,
+   "url": null,
+   "business_impact": "Publicly documented exploits may apply to this application.",
+   "recommendation": "Upgrade to at least the fixed version and run pip-audit / npm audit in CI."
+  },
+  {
+   "id": "CS-037",
+   "rule": "vulnerable_dependency",
+   "title": "Dependency version with known vulnerabilities",
+   "category": "dependencies",
+   "severity": "medium",
+   "confidence": "high",
+   "source": "github",
+   "file": "requirements.txt",
+   "line": 14,
+   "url": null,
+   "business_impact": "Publicly documented exploits may apply to this application.",
+   "recommendation": "Upgrade to at least the fixed version and run pip-audit / npm audit in CI."
+  },
+  {
+   "id": "CS-038",
+   "rule": "vulnerable_dependency",
+   "title": "Dependency version with known vulnerabilities",
+   "category": "dependencies",
+   "severity": "medium",
+   "confidence": "high",
+   "source": "github",
+   "file": "requirements.txt",
+   "line": 15,
+   "url": null,
+   "business_impact": "Publicly documented exploits may apply to this application.",
+   "recommendation": "Upgrade to at least the fixed version and run pip-audit / npm audit in CI."
+  },
+  {
+   "id": "CS-039",
+   "rule": "vulnerable_dependency",
+   "title": "Dependency version with known vulnerabilities",
+   "category": "dependencies",
+   "severity": "medium",
+   "confidence": "high",
+   "source": "github",
+   "file": "requirements.txt",
+   "line": 18,
+   "url": null,
+   "business_impact": "Publicly documented exploits may apply to this application.",
+   "recommendation": "Upgrade to at least the fixed version and run pip-audit / npm audit in CI."
+  },
+  {
+   "id": "CS-040",
+   "rule": "vulnerable_dependency",
+   "title": "Dependency version with known vulnerabilities",
+   "category": "dependencies",
+   "severity": "medium",
+   "confidence": "high",
+   "source": "github",
+   "file": "requirements.txt",
+   "line": 41,
+   "url": null,
+   "business_impact": "Publicly documented exploits may apply to this application.",
+   "recommendation": "Upgrade to at least the fixed version and run pip-audit / npm audit in CI."
+  },
+  {
+   "id": "CS-041",
+   "rule": "error_detail_exposure",
+   "title": "Exception message returned to clients",
+   "category": "security",
+   "severity": "low",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 95,
+   "url": null,
+   "business_impact": "Error messages can leak SQL, paths or connection strings.",
+   "recommendation": "Return a generic message and log the details server-side."
+  },
+  {
+   "id": "CS-042",
+   "rule": "error_detail_exposure",
+   "title": "Exception message returned to clients",
+   "category": "security",
+   "severity": "low",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 144,
+   "url": null,
+   "business_impact": "Error messages can leak SQL, paths or connection strings.",
+   "recommendation": "Return a generic message and log the details server-side."
+  },
+  {
+   "id": "CS-043",
+   "rule": "error_detail_exposure",
+   "title": "Exception message returned to clients",
+   "category": "security",
+   "severity": "low",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 155,
+   "url": null,
+   "business_impact": "Error messages can leak SQL, paths or connection strings.",
+   "recommendation": "Return a generic message and log the details server-side."
+  },
+  {
+   "id": "CS-044",
+   "rule": "error_detail_exposure",
+   "title": "Exception message returned to clients",
+   "category": "security",
+   "severity": "low",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 166,
+   "url": null,
+   "business_impact": "Error messages can leak SQL, paths or connection strings.",
+   "recommendation": "Return a generic message and log the details server-side."
+  },
+  {
+   "id": "CS-045",
+   "rule": "error_detail_exposure",
+   "title": "Exception message returned to clients",
+   "category": "security",
+   "severity": "low",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 195,
+   "url": null,
+   "business_impact": "Error messages can leak SQL, paths or connection strings.",
+   "recommendation": "Return a generic message and log the details server-side."
+  },
+  {
+   "id": "CS-046",
+   "rule": "error_detail_exposure",
+   "title": "Exception message returned to clients",
+   "category": "security",
+   "severity": "low",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 206,
+   "url": null,
+   "business_impact": "Error messages can leak SQL, paths or connection strings.",
+   "recommendation": "Return a generic message and log the details server-side."
+  },
+  {
+   "id": "CS-047",
+   "rule": "bind_all_interfaces",
+   "title": "Server binds to all interfaces",
+   "category": "security",
+   "severity": "low",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 296,
+   "url": null,
+   "business_impact": "The app is reachable from other machines on the network, including debug endpoints.",
+   "recommendation": "Bind to 127.0.0.1 in development and use a production server behind a proxy."
+  }
+ ],
+ "threats": [
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Server takeover",
+   "finding_ids": [
+    "CS-001"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Remote command execution could expose all data and pivot into the internal network.",
+   "consequences": "Attackers could run arbitrary commands on the server.",
+   "controls": "Avoid shell=True. Pass an argument list and validate input against an allowlist.",
+   "confidence": "low",
+   "severity": "critical",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Remote code execution",
+   "finding_ids": [
+    "CS-002"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Arbitrary code could run with the application's privileges.",
+   "consequences": "Attackers could execute arbitrary Python on the server.",
+   "controls": "Remove eval/exec. Use ast.literal_eval or a purpose-built parser.",
+   "confidence": "low",
+   "severity": "critical",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Remote code execution",
+   "finding_ids": [
+    "CS-003",
+    "CS-004"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Serialized payloads could run attacker code on the server.",
+   "consequences": "Crafted payloads execute arbitrary code during deserialization.",
+   "controls": "Use JSON or yaml.safe_load for untrusted data. Sign and verify any serialized state.",
+   "confidence": "low",
+   "severity": "critical",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Credential leak and account takeover",
+   "finding_ids": [
+    "CS-005",
+    "CS-006",
+    "CS-007",
+    "CS-008"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Leaked keys could be used to sign sessions or access backing services.",
+   "consequences": "Anyone with repository access, or a leaked copy, gets working credentials.",
+   "controls": "Move the value to a secret manager or environment variable, rotate it, and purge it from history.",
+   "confidence": "low",
+   "severity": "high",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Database compromise through injection",
+   "finding_ids": [
+    "CS-009"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Future code changes could route user input into this query.",
+   "consequences": "If any part is attacker-controlled, the query can be rewritten.",
+   "controls": "Use bound parameters for every value.",
+   "confidence": "low",
+   "severity": "high",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Sensitive file disclosure",
+   "finding_ids": [
+    "CS-010"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Configuration files, keys or source code could be downloaded.",
+   "consequences": "Attackers can read or overwrite files outside the intended folder using ../ sequences.",
+   "controls": "Use werkzeug.utils.safe_join or resolve the path and confirm it stays within the base directory.",
+   "confidence": "low",
+   "severity": "high",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Session hijacking through XSS",
+   "finding_ids": [
+    "CS-011"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Injected scripts could steal sessions or perform actions as the user.",
+   "consequences": "Attackers can run scripts in a victim's browser and steal sessions or data.",
+   "controls": "Render through an auto-escaping template or escape with markupsafe.escape.",
+   "confidence": "low",
+   "severity": "high",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Cloud credential theft via SSRF",
+   "finding_ids": [
+    "CS-012"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Requests to metadata endpoints could leak cloud credentials.",
+   "consequences": "Attackers can reach internal services and cloud metadata endpoints through the server.",
+   "controls": "Allowlist destination hosts, block private and link-local ranges, and disable redirects.",
+   "confidence": "low",
+   "severity": "high",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Unauthorized administrative access",
+   "finding_ids": [
+    "CS-013"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Anyone who finds the URL could read or change privileged data.",
+   "consequences": "Any visitor could reach administrative data or actions.",
+   "controls": "Require authentication and a role check (decorator or middleware) on every privileged route.",
+   "confidence": "low",
+   "severity": "high",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Customer data enumeration",
+   "finding_ids": [
+    "CS-014"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Sequential ids make bulk scraping of other users' data easy.",
+   "consequences": "Users could view or change other customers' records by changing the id.",
+   "controls": "Scope the query to the current user (WHERE id=? AND user_id=?) or check ownership before returning data.",
+   "confidence": "low",
+   "severity": "high",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Data exfiltration through XML",
+   "finding_ids": [
+    "CS-015"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Crafted XML could read server files or exhaust memory.",
+   "consequences": "Entity expansion can cause denial of service or, with lxml, read local files.",
+   "controls": "Use defusedxml or disable entity resolution and DTDs.",
+   "confidence": "low",
+   "severity": "high",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Credential leak and account takeover",
+   "finding_ids": [
+    "CS-016"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Exposed environment variables usually contain database and API keys.",
+   "consequences": "Anyone calling the endpoint can read keys and passwords.",
+   "controls": "Remove the endpoint or return only non-sensitive status data.",
+   "confidence": "low",
+   "severity": "high",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Credential leak and account takeover",
+   "finding_ids": [
+    "CS-017"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Harvested keys could be used against cloud, payment or source-control accounts.",
+   "consequences": "Live credentials in a repository are routinely harvested by automated scanners within minutes.",
+   "controls": "Revoke and rotate the credential now, remove it from git history, and add secret scanning to CI.",
+   "confidence": "low",
+   "severity": "high",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Exploitation of a known vulnerability",
+   "finding_ids": [
+    "CS-018",
+    "CS-019",
+    "CS-020",
+    "CS-021",
+    "CS-022",
+    "CS-023",
+    "CS-024",
+    "CS-025",
+    "CS-036",
+    "CS-037",
+    "CS-038",
+    "CS-039",
+    "CS-040"
+   ],
+   "assets": [
+    "requirements.txt"
+   ],
+   "likelihood": "medium",
+   "impact": "Public exploits for known CVEs are routinely automated.",
+   "consequences": "Publicly documented exploits may apply to this application.",
+   "controls": "Upgrade to at least the fixed version and run pip-audit / npm audit in CI.",
+   "confidence": "low",
+   "severity": "high",
+   "origin": "rule"
+  },
+  {
+   "review": "Verify effective production settings independently of source defaults.",
+   "monitor": "Debug responses and unexpected configuration changes.",
+   "name": "Disclosure of internal diagnostics",
+   "finding_ids": [
+    "CS-026",
+    "CS-035"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "If debug settings reach production, error pages could reveal internal information.",
+   "consequences": "Debug pages reveal internals and the Werkzeug console can execute code.",
+   "controls": "Default debugging to false and set it from the environment only in development.",
+   "confidence": "low",
+   "severity": "medium",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Credential stuffing",
+   "finding_ids": [
+    "CS-027"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Automated logins with breached passwords could take over accounts.",
+   "consequences": "Passwords can be guessed or stuffed from breached lists at high speed.",
+   "controls": "Add rate limiting (for example Flask-Limiter), lockout with backoff and MFA.",
+   "confidence": "low",
+   "severity": "medium",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Malicious file hosting",
+   "finding_ids": [
+    "CS-028"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Uploaded content could be served to other users or executed.",
+   "consequences": "Attackers can upload scripts or oversized files, leading to stored XSS, malware hosting or code execution.",
+   "controls": "Allowlist extensions and MIME types, cap size, and store outside the web root with random names.",
+   "confidence": "low",
+   "severity": "medium",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Privilege escalation",
+   "finding_ids": [
+    "CS-029"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "A crafted request could create an administrator account.",
+   "consequences": "Users can set fields such as role, is_admin or balance.",
+   "controls": "Copy an explicit allowlist of fields, or use a schema that rejects unknown fields.",
+   "confidence": "low",
+   "severity": "medium",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Session or reset-token guessing",
+   "finding_ids": [
+    "CS-030"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Predictable tokens could allow account takeover.",
+   "consequences": "These generators are predictable and tokens can be guessed.",
+   "controls": "Use secrets.token_urlsafe in Python or crypto.randomUUID/getRandomValues in JavaScript.",
+   "confidence": "low",
+   "severity": "medium",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Phishing via trusted domain",
+   "finding_ids": [
+    "CS-031"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Links on your domain could forward customers to credential-harvesting sites.",
+   "consequences": "Attackers can use the trusted domain to send users to phishing pages.",
+   "controls": "Redirect only to relative paths or an allowlist of hosts.",
+   "confidence": "low",
+   "severity": "medium",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Denial of service",
+   "finding_ids": [
+    "CS-032"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "A single request could tie up workers and slow the service.",
+   "consequences": "Crafted input can cause catastrophic backtracking and tie up CPU.",
+   "controls": "Rewrite without nested quantifiers, bound input length, or use a linear-time regex engine.",
+   "confidence": "low",
+   "severity": "medium",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Stack trace returned to clients",
+   "finding_ids": [
+    "CS-033",
+    "CS-034"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Internal paths, library versions and logic help attackers plan further attacks.",
+   "consequences": "Internal paths, library versions and logic help attackers plan further attacks.",
+   "controls": "Log tracebacks server-side and return a generic error with a correlation id.",
+   "confidence": "low",
+   "severity": "medium",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Exception message returned to clients",
+   "finding_ids": [
+    "CS-041",
+    "CS-042",
+    "CS-043",
+    "CS-044",
+    "CS-045",
+    "CS-046"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "low",
+   "impact": "Error messages can leak SQL, paths or connection strings.",
+   "consequences": "Error messages can leak SQL, paths or connection strings.",
+   "controls": "Return a generic message and log the details server-side.",
+   "confidence": "low",
+   "severity": "low",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Server binds to all interfaces",
+   "finding_ids": [
+    "CS-047"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "low",
+   "impact": "The app is reachable from other machines on the network, including debug endpoints.",
+   "consequences": "The app is reachable from other machines on the network, including debug endpoints.",
+   "controls": "Bind to 127.0.0.1 in development and use a production server behind a proxy.",
+   "confidence": "low",
+   "severity": "low",
+   "origin": "rule"
+  }
+ ],
+ "answers": [
+  {
+   "agent": "Test planning",
+   "ids": [
+    "CS-001",
+    "CS-002",
+    "CS-003",
+    "CS-004",
+    "CS-005",
+    "CS-006",
+    "CS-007",
+    "CS-008"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-001",
+      "scenario": "Call the function that builds the system command with a synthetic fixture value containing shell separator characters, using a stubbed process runner.",
+      "expected_result": "The stub receives the value as a single literal argument and no extra command is issued."
+     },
+     {
+      "finding_id": "CS-002",
+      "scenario": "Call the code path that evaluates dynamic input with a harmless synthetic fixture string that looks like an expression.",
+      "expected_result": "The input is treated as plain data, and it is rejected or returned unevaluated."
+     },
+     {
+      "finding_id": "CS-003",
+      "scenario": "Pass a synthetic fixture payload that names an unexpected object type to the deserialization routine. Use an in-memory test double.",
+      "expected_result": "The routine rejects the payload with a validation error and instantiates no unexpected type."
+     },
+     {
+      "finding_id": "CS-004",
+      "scenario": "Feed a malformed synthetic fixture blob to the second deserialization routine, which should accept only a safe data format.",
+      "expected_result": "The routine raises a controlled parse error and returns no constructed objects."
+     },
+     {
+      "finding_id": "CS-005",
+      "scenario": "Load the settings module with a fixture environment that supplies the secret. Run a secret-scan step in CI over the source.",
+      "expected_result": "The setting is read from the environment and the scan finds no literal credential in the source."
+     },
+     {
+      "finding_id": "CS-006",
+      "scenario": "Load the configuration with a fixture environment that supplies the value. Run a secret-scan step in CI over this file.",
+      "expected_result": "The value comes from the environment and the scan reports no literal credential in this file."
+     },
+     {
+      "finding_id": "CS-007",
+      "scenario": "Initialize the component with a fixture environment holding the secret and with the variable unset. Run a secret-scan step in CI.",
+      "expected_result": "With the variable set, it is used. With it unset, startup fails clearly, and the scan finds no literal credential."
+     },
+     {
+      "finding_id": "CS-008",
+      "scenario": "Load the module with a fixture environment that supplies the secret. Run a secret-scan step in CI over the repository.",
+      "expected_result": "The secret is read from the environment and the scan finds no hardcoded secret in this module."
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Test planning",
+   "ids": [
+    "CS-009",
+    "CS-010",
+    "CS-011",
+    "CS-012",
+    "CS-013",
+    "CS-014",
+    "CS-015",
+    "CS-016"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-009",
+      "scenario": "Call the query builder with a fixture name containing a quote character against an in-memory database.",
+      "expected_result": "The input is treated as literal text and no extra rows are returned."
+     },
+     {
+      "finding_id": "CS-010",
+      "scenario": "Call the file-serving function with a synthetic fixture filename containing parent-directory segments, using a temporary directory with a sample file.",
+      "expected_result": "The request is rejected and no file outside the base directory is read."
+     },
+     {
+      "finding_id": "CS-011",
+      "scenario": "Render the response handler with a fixture parameter containing angle brackets.",
+      "expected_result": "The output contains the escaped characters and no raw markup from the input."
+     },
+     {
+      "finding_id": "CS-012",
+      "scenario": "Call the URL-fetching function with fixture addresses that point to loopback and private ranges, using a stubbed HTTP client.",
+      "expected_result": "The function rejects those addresses and the stub receives no request."
+     },
+     {
+      "finding_id": "CS-013",
+      "scenario": "Call the protected handler in a test client with a fixture user that has no required role, using an in-memory store.",
+      "expected_result": "The response is a 403 denial and no protected data is returned."
+     },
+     {
+      "finding_id": "CS-014",
+      "scenario": "Call the record lookup handler as fixture user A, requesting an identifier that belongs to fixture user B in an in-memory store.",
+      "expected_result": "The response is a denial or not-found and no data of user B is returned."
+     },
+     {
+      "finding_id": "CS-015",
+      "scenario": "Pass a synthetic XML fixture that declares an external entity to the parser. Use a temporary local sample file as the target.",
+      "expected_result": "The parser rejects the document or leaves the entity unresolved, and the sample file content is not in the output."
+     },
+     {
+      "finding_id": "CS-016",
+      "scenario": "Call the handler that returns user data with a fixture record containing a synthetic password hash and token field.",
+      "expected_result": "The response body omits the sensitive fields and contains only the allowed ones."
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Test planning",
+   "ids": [
+    "CS-017",
+    "CS-018",
+    "CS-019",
+    "CS-020",
+    "CS-021",
+    "CS-022",
+    "CS-023",
+    "CS-024"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-017",
+      "scenario": "Run a secret-scan step in CI over the source and fixtures, and load the setting with a fixture environment that supplies the credential.",
+      "expected_result": "The credential is read from the environment and the scan finds no literal credential in the repository."
+     },
+     {
+      "finding_id": "CS-018",
+      "scenario": "Parse the dependency manifest fixture and read the declared version of this package.",
+      "expected_result": "The declared version is at or above the minimum fixed version."
+     },
+     {
+      "finding_id": "CS-019",
+      "scenario": "Parse the dependency manifest fixture and read the declared version of this package.",
+      "expected_result": "The declared version is at or above the minimum fixed version."
+     },
+     {
+      "finding_id": "CS-020",
+      "scenario": "Parse the dependency manifest fixture and read the declared version of this package.",
+      "expected_result": "The declared version is at or above the minimum fixed version."
+     },
+     {
+      "finding_id": "CS-021",
+      "scenario": "Parse the dependency manifest fixture and read the declared version of this package.",
+      "expected_result": "The declared version is at or above the minimum fixed version."
+     },
+     {
+      "finding_id": "CS-022",
+      "scenario": "Parse the dependency manifest fixture and read the declared version of this package.",
+      "expected_result": "The declared version is at or above the minimum fixed version."
+     },
+     {
+      "finding_id": "CS-023",
+      "scenario": "Parse the dependency manifest fixture and read the declared version of this package.",
+      "expected_result": "The declared version is at or above the minimum fixed version."
+     },
+     {
+      "finding_id": "CS-024",
+      "scenario": "Parse the dependency manifest fixture and read the declared version of this package.",
+      "expected_result": "The declared version is at or above the minimum fixed version."
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Test planning",
+   "ids": [
+    "CS-025",
+    "CS-026",
+    "CS-027",
+    "CS-028",
+    "CS-029",
+    "CS-030",
+    "CS-031",
+    "CS-032"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-025",
+      "scenario": "Parse the dependency manifest fixture and read the declared version of this package.",
+      "expected_result": "The declared version is at or above the minimum fixed version."
+     },
+     {
+      "finding_id": "CS-026",
+      "scenario": "Load a settings file fixture for the production profile and read the debug flag.",
+      "expected_result": "Debug is off in the production profile."
+     },
+     {
+      "finding_id": "CS-027",
+      "scenario": "Send a fixture series of failed login attempts for one synthetic account to the login handler in a test client with an in-memory store.",
+      "expected_result": "After the configured limit, the handler returns a throttling response and no further attempts are evaluated."
+     },
+     {
+      "finding_id": "CS-028",
+      "scenario": "Submit synthetic fixture files with a disallowed extension and an oversized body to the upload handler, using a temporary directory.",
+      "expected_result": "The handler rejects both files and nothing is written to the directory."
+     },
+     {
+      "finding_id": "CS-029",
+      "scenario": "Send a fixture update request that includes a privileged field such as a role to the update handler, using an in-memory store.",
+      "expected_result": "The privileged field is ignored or rejected and the stored value is unchanged."
+     },
+     {
+      "finding_id": "CS-030",
+      "scenario": "Call the token generation function many times with a seeded test environment and collect the outputs.",
+      "expected_result": "The values come from a cryptographically secure source, are not reproducible from the seed, and contain no repeats."
+     },
+     {
+      "finding_id": "CS-031",
+      "scenario": "Call the redirect handler with a fixture target pointing to an unrelated external domain, in a test client.",
+      "expected_result": "The response does not redirect to the external domain and falls back to a safe local path."
+     },
+     {
+      "finding_id": "CS-032",
+      "scenario": "Run the pattern with a synthetic long fixture string designed to be slow to match, under a strict time limit.",
+      "expected_result": "The match completes within the time limit, or the input is rejected for exceeding the length cap."
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Security review",
+   "ids": [
+    "CS-001",
+    "CS-002",
+    "CS-003",
+    "CS-004",
+    "CS-005",
+    "CS-006",
+    "CS-007",
+    "CS-008"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-001",
+      "assessment": "Untrusted input appears to reach a system shell command, which could let an attacker run arbitrary commands on the server.",
+      "preventive_control": "Call programs with an argument list and no shell, and validate input against an allow-list. Validate with a unit test feeding shell metacharacters and expecting them to be treated as plain text.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-002",
+      "assessment": "Untrusted input appears to be evaluated as program code, which could give an attacker full control of the application process.",
+      "preventive_control": "Remove dynamic code evaluation and use a fixed set of allowed operations instead. Validate with a unit test that sends code-like input and confirms it is never executed.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-003",
+      "assessment": "Data is deserialized with an unsafe loader, so a crafted payload could trigger arbitrary code execution.",
+      "preventive_control": "Use a safe format such as JSON with schema validation instead of object deserialization. Validate with a test that submits a malicious payload and expects it to be rejected.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-004",
+      "assessment": "A second unsafe deserialization path exists, letting attacker-supplied data be turned into live objects and possibly run code.",
+      "preventive_control": "Replace it with a safe loader or JSON with a strict schema, and never deserialize data from untrusted sources. Validate with a staging test using a crafted payload that must fail to load.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-005",
+      "assessment": "A secret is hardcoded in the source, so anyone with repository access could reuse it and it stays in version history.",
+      "preventive_control": "Rotate the credential first, then load it from a secret manager and add a pre-commit secret scan. Validate by running the scanner over the repository and confirming it finds nothing.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-006",
+      "assessment": "Another hardcoded secret is present in the code, which exposes whatever system it protects to anyone who can read the source.",
+      "preventive_control": "Rotate it, move it to a secret manager or environment configuration, and block commits that contain secrets. Validate with a secret scan in CI that must pass.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-007",
+      "assessment": "A hardcoded credential was found in the code, creating a lasting exposure because it is shared with every copy of the repository.",
+      "preventive_control": "Rotate the credential, store it in a secret manager, and enable pre-commit scanning. Validate that a scan of the full history reports no remaining secrets.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-008",
+      "assessment": "Yet another hardcoded secret is embedded in the source, so a code leak would directly compromise the related service.",
+      "preventive_control": "Rotate it, load it at runtime from a secret manager, and enforce secret scanning on every commit. Validate with a CI scan that fails the build if a secret is found.",
+      "likelihood": "high"
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Security review",
+   "ids": [
+    "CS-009",
+    "CS-010",
+    "CS-011",
+    "CS-012",
+    "CS-013",
+    "CS-014",
+    "CS-015",
+    "CS-016"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-009",
+      "assessment": "A database query is built from dynamic strings, so crafted input could read or change data it should not touch.",
+      "preventive_control": "Use parameterized queries for all values. Validate with a unit test that passes quote and comment characters and expects them to be handled as literal text.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-010",
+      "assessment": "A file path is built from user input, so an attacker could read files outside the intended folder.",
+      "preventive_control": "Resolve the final path and confirm it stays inside an allowed base folder, or map names to fixed files. Validate with a test using parent-folder sequences that must be rejected.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-011",
+      "assessment": "User input is reflected in a page without proper encoding, so an attacker could run script in a visitor's browser.",
+      "preventive_control": "Apply context-aware output encoding and keep template auto-escaping on. Validate with a test that submits markup characters and expects them to appear escaped.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-012",
+      "assessment": "The server fetches a URL influenced by the user, which could let an attacker reach internal services or cloud metadata.",
+      "preventive_control": "Allow-list destinations and block private and metadata address ranges after DNS resolution. Validate in staging by requesting an internal address and confirming it is refused.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-013",
+      "assessment": "An endpoint may lack an authorization check, so users could perform actions beyond their role.",
+      "preventive_control": "Deny by default and enforce role checks on every route on the server side. Validate with tests that call the endpoint as an unprivileged user and expect a refusal.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-014",
+      "assessment": "Objects appear to be fetched by an identifier without checking ownership, so one user might read another user's records.",
+      "preventive_control": "Check that the requesting user owns or may access each object on every request. Validate with a test that requests another user's record and expects a denial.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-015",
+      "assessment": "XML may be parsed with external entities enabled, which could expose local files or trigger internal requests.",
+      "preventive_control": "Use a hardened parser with entity and external resolution disabled. Validate with a test document that declares an external entity and expects it to be rejected.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-016",
+      "assessment": "Sensitive data appears to be exposed in responses or logs, which could leak personal or confidential information.",
+      "preventive_control": "Return only the fields needed and mask or omit sensitive values in output and logs. Validate with a test that inspects responses and logs for sensitive fields.",
+      "likelihood": "high"
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Security review",
+   "ids": [
+    "CS-017",
+    "CS-018",
+    "CS-019",
+    "CS-020",
+    "CS-021",
+    "CS-022",
+    "CS-023",
+    "CS-024"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-017",
+      "assessment": "A credential appears to be leaked in the repository, so it should be treated as compromised and could be abused by anyone who saw it.",
+      "preventive_control": "Rotate the credential immediately, then purge it from history and add a pre-commit secret scan. Validate by confirming the old value no longer works and a scan finds nothing.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-018",
+      "assessment": "A dependency has a known vulnerability, which attackers can target using public information about the flaw.",
+      "preventive_control": "Upgrade to the fixed version and pin it. Validate by running the dependency audit and the test suite after the upgrade.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-019",
+      "assessment": "Another dependency carries a known high-severity vulnerability that could be exploited if the affected feature is used.",
+      "preventive_control": "Move to the patched release and enable dependency alerts. Validate with a clean audit report and passing tests.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-020",
+      "assessment": "A third package has a published vulnerability, increasing the attack surface of the application.",
+      "preventive_control": "Upgrade to the fixed version and pin versions in the lock file. Validate by re-running the audit and confirming this issue is gone.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-021",
+      "assessment": "This dependency is affected by a known flaw, and public details make it easier for attackers to exploit.",
+      "preventive_control": "Update to a patched version and enable automated update alerts. Validate with a staging build that passes tests and a clean audit.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-022",
+      "assessment": "A library in use has a known security issue that is fixed in a newer release.",
+      "preventive_control": "Upgrade to the fixed version and pin it. Validate by running the dependency scanner and regression tests.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-023",
+      "assessment": "An outdated package contains a known vulnerability that could be abused through normal application use.",
+      "preventive_control": "Apply the vendor fix by upgrading and lock the version. Validate that the audit tool no longer reports it.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-024",
+      "assessment": "A dependency with a known high-severity flaw is in use, leaving the application exposed until it is updated.",
+      "preventive_control": "Upgrade to the patched release and turn on dependency alerts. Validate with a clean audit and a passing test run.",
+      "likelihood": "high"
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Security review",
+   "ids": [
+    "CS-025",
+    "CS-026",
+    "CS-027",
+    "CS-028",
+    "CS-029",
+    "CS-030",
+    "CS-031",
+    "CS-032"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-025",
+      "assessment": "A dependency has a known high-severity vulnerability that attackers can target using public details.",
+      "preventive_control": "Upgrade to the fixed version and pin it, with dependency alerts enabled. Validate with a clean audit and passing tests.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-026",
+      "assessment": "Debug mode may be enabled, which can reveal internal details or offer powerful tools to attackers.",
+      "preventive_control": "Turn debug off in production through environment configuration. Validate in staging by triggering an error and confirming only a generic page appears.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-027",
+      "assessment": "Login attempts do not appear to be rate limited, so attackers could guess passwords at high speed.",
+      "preventive_control": "Add per-account and per-address rate limiting with temporary lockouts. Validate with a test that sends repeated failed logins and expects throttling.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-028",
+      "assessment": "File uploads may not be restricted, so harmful or oversized files could be stored and served.",
+      "preventive_control": "Allow-list file types, enforce size limits, and store uploads outside the web root. Validate with a test that uploads a disallowed type and expects rejection.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-029",
+      "assessment": "Request data seems to be bound directly onto objects, so a user might set fields such as roles that they should not control.",
+      "preventive_control": "Accept only an allow-list of fields on each endpoint. Validate with a test that sends an extra privileged field and confirms it is ignored.",
+      "likelihood": "low"
+     },
+     {
+      "finding_id": "CS-030",
+      "assessment": "A predictable random generator may be used for something security related, so values could be guessed.",
+      "preventive_control": "Use the secrets module or a cryptographic random source for tokens. Validate with a test confirming tokens come from that source and have enough length.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-031",
+      "assessment": "The application redirects to a user-supplied address, which could send visitors to a phishing site.",
+      "preventive_control": "Allow-list redirect targets or accept only relative paths. Validate with a test that supplies an external address and expects it to be refused.",
+      "likelihood": "low"
+     },
+     {
+      "finding_id": "CS-032",
+      "assessment": "A regular expression may be prone to heavy backtracking, so crafted input could slow or freeze the service.",
+      "preventive_control": "Simplify the pattern, bound input length, and use a time-limited matcher. Validate with a test of long adversarial input that must finish quickly.",
+      "likelihood": "medium"
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Threat assessment",
+   "ids": [
+    "CS-001",
+    "CS-002",
+    "CS-003",
+    "CS-005",
+    "CS-009",
+    "CS-010",
+    "CS-011",
+    "CS-012"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-001",
+      "assessment": "If untrusted input reaches system commands, then an attacker could gain code execution on the server, causing breach notification costs, downtime and heavy incident response. Severity and confidence are both high.",
+      "preventive_control": "Avoid shell calls with user input, use fixed argument lists with strict allow-lists, and alert on unexpected child processes.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-002",
+      "assessment": "If untrusted input is evaluated as code, then an attacker could run arbitrary logic on the server, leading to data theft, downtime and customer churn. Severity and confidence are both high.",
+      "preventive_control": "Remove dynamic code evaluation of user-influenced data and replace it with safe parsing and allow-listed operations.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-003",
+      "assessment": "If untrusted data is deserialized with an unsafe mechanism, then an attacker could achieve code execution, causing breach costs and downtime. Severity and confidence are both high.",
+      "preventive_control": "Use safe data-only formats with schema validation instead of native object deserialization, and sign any stored state.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-005",
+      "assessment": "If a hardcoded secret is exposed through source sharing or leaks, then attackers could access protected systems and data, causing breach notification and fraud losses. The secret remains valid until rotated.",
+      "preventive_control": "Move secrets to a managed secret store, rotate the exposed value, and scan commits for secrets.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-009",
+      "assessment": "If queries are built from dynamic input, then an attacker could read or alter database records, causing breach notification fines and customer churn. Severity and confidence are high.",
+      "preventive_control": "Use parameterized queries everywhere and alert on database errors or unusual query volume.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-010",
+      "assessment": "If file paths accept untrusted input, then an attacker could read files outside the intended folder, exposing configuration or customer data and triggering breach costs. Severity and confidence are high.",
+      "preventive_control": "Resolve paths against a fixed base directory and reject anything outside it, using allow-listed file names.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-011",
+      "assessment": "If user input is reflected into pages without encoding, then attackers could hijack sessions or deface pages, causing fraud losses and lost trust. It needs a victim to follow a crafted link.",
+      "preventive_control": "Apply context-aware output encoding and a restrictive content security policy.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-012",
+      "assessment": "If the server fetches user-supplied addresses, then an attacker could reach internal services or cloud metadata, leading to data theft and incident-response cost. Severity and confidence are high.",
+      "preventive_control": "Restrict outbound requests to an allow-list of destinations and block internal address ranges, with egress monitoring.",
+      "likelihood": "high"
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Threat assessment",
+   "ids": [
+    "CS-013",
+    "CS-014",
+    "CS-015",
+    "CS-016",
+    "CS-017",
+    "CS-018",
+    "CS-026",
+    "CS-027"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-013",
+      "assessment": "If endpoints lack authorization checks, then unauthorized users could read or change protected data, causing breach notification and lost trust. Confidence is only medium.",
+      "preventive_control": "Enforce server-side authorization on every endpoint with a default-deny policy, and alert on denied access spikes.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-014",
+      "assessment": "If object identifiers are not tied to the requesting user, then customers could access each other's records, leading to data theft and breach fines. Confidence is medium.",
+      "preventive_control": "Verify record ownership on every lookup and use unpredictable identifiers as an extra layer.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-015",
+      "assessment": "If the XML parser processes external entities, then an attacker could read internal files or reach internal systems, causing data theft and incident-response cost. Exposure depends on whether untrusted XML is accepted.",
+      "preventive_control": "Disable external entity and document type processing in all XML parsers.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-016",
+      "assessment": "If sensitive data is exposed in responses or storage, then customer information could leak, causing breach notification fines and churn. Confidence is high.",
+      "preventive_control": "Minimize returned fields, encrypt sensitive data at rest and in transit, and review responses for sensitive content.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-017",
+      "assessment": "If a leaked credential is still valid, then attackers could sign in to connected services and steal data, causing fraud losses and breach costs. Confidence is high.",
+      "preventive_control": "Revoke and rotate the credential now, store secrets in a managed vault, and alert on unusual use.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-018",
+      "assessment": "If a dependency with a known flaw is reachable, then attackers could compromise the application through the supply chain, causing downtime and incident-response cost. Real risk depends on how it is used.",
+      "preventive_control": "Upgrade to patched versions and run automated dependency scanning in the build pipeline.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-026",
+      "assessment": "If debug mode runs in production, then internal details or consoles could be exposed, helping attackers and risking data theft and downtime. This needs special configuration.",
+      "preventive_control": "Disable debug mode in production through environment-controlled configuration and verify it at deploy time.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-027",
+      "assessment": "If logins have no rate limit, then attackers could guess passwords at scale and take over accounts, causing fraud losses and churn. Strong passwords reduce the risk.",
+      "preventive_control": "Add login rate limiting with lockout or backoff and multi-factor authentication, and alert on repeated failures.",
+      "likelihood": "medium"
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Threat assessment",
+   "ids": [
+    "CS-028",
+    "CS-029",
+    "CS-030",
+    "CS-031",
+    "CS-032"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-028",
+      "assessment": "If uploads are not restricted by type and size, then malicious files could be stored and served, leading to code execution or defacement and incident-response cost. Confidence is medium.",
+      "preventive_control": "Allow-list file types, cap sizes, store uploads outside the web root, and scan them.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-029",
+      "assessment": "If request data maps straight onto internal objects, then users could change fields such as roles or balances, causing fraud losses and lost trust.",
+      "preventive_control": "Accept only an explicit allow-list of fields for each request and keep sensitive fields server-controlled.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-030",
+      "assessment": "If predictable random values protect tokens or sessions, then attackers could guess them and take over accounts, causing fraud losses. Confidence is medium.",
+      "preventive_control": "Use a cryptographically secure random generator for all security-relevant values.",
+      "likelihood": "low"
+     },
+     {
+      "finding_id": "CS-031",
+      "assessment": "If redirects accept arbitrary destinations, then users could be sent to fraudulent sites that imitate the brand, causing fraud losses and churn.",
+      "preventive_control": "Redirect only to an allow-list of known internal destinations.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-032",
+      "assessment": "If a vulnerable pattern is applied to untrusted input, then crafted requests could tie up the server and cause downtime. Confidence is medium.",
+      "preventive_control": "Rewrite risky patterns, cap input length, use time-limited matching, and alert on slow requests.",
+      "likelihood": "low"
+     }
+    ]
+   }
+  }
+ ]
+}

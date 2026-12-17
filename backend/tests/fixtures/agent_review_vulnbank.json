@@ -1,0 +1,1264 @@
+{
+ "target": "Prateep07/vulnbank",
+ "categories": [
+  "bugs",
+  "security",
+  "privacy",
+  "quality",
+  "dependencies",
+  "web",
+  "compliance",
+  "threats"
+ ],
+ "findings": [
+  {
+   "id": "CS-001",
+   "rule": "sql_injection",
+   "title": "SQL injection",
+   "category": "security",
+   "severity": "critical",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 23,
+   "url": null,
+   "business_impact": "Attackers could read, change or delete database records and bypass login.",
+   "recommendation": "Use parameterised queries (cursor.execute(sql, params)) or an ORM. Never format input into SQL."
+  },
+  {
+   "id": "CS-002",
+   "rule": "insecure_deserialization",
+   "title": "Insecure deserialization",
+   "category": "security",
+   "severity": "critical",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 109,
+   "url": null,
+   "business_impact": "Crafted payloads execute arbitrary code during deserialization.",
+   "recommendation": "Use JSON or yaml.safe_load for untrusted data. Sign and verify any serialized state."
+  },
+  {
+   "id": "CS-003",
+   "rule": "hardcoded_secret",
+   "title": "Hardcoded secret or credential",
+   "category": "security",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 6,
+   "url": null,
+   "business_impact": "Anyone with repository access, or a leaked copy, gets working credentials.",
+   "recommendation": "Move the value to a secret manager or environment variable, rotate it, and purge it from history."
+  },
+  {
+   "id": "CS-004",
+   "rule": "idor",
+   "title": "Possible insecure direct object reference",
+   "category": "security",
+   "severity": "high",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 50,
+   "url": null,
+   "business_impact": "Users could view or change other customers' records by changing the id.",
+   "recommendation": "Scope the query to the current user (WHERE id=? AND user_id=?) or check ownership before returning data."
+  },
+  {
+   "id": "CS-005",
+   "rule": "unvalidated_number",
+   "title": "Numeric request input used without range validation",
+   "category": "bugs",
+   "severity": "high",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 74,
+   "url": null,
+   "business_impact": "Negative, zero or huge values can break business rules such as balances, prices or quantities.",
+   "recommendation": "Validate range and type on the server before use, and add tests for negative and boundary values."
+  },
+  {
+   "id": "CS-006",
+   "rule": "missing_authorization",
+   "title": "Privileged route without an authorization check",
+   "category": "security",
+   "severity": "high",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 93,
+   "url": null,
+   "business_impact": "Any visitor could reach administrative data or actions.",
+   "recommendation": "Require authentication and a role check (decorator or middleware) on every privileged route."
+  },
+  {
+   "id": "CS-007",
+   "rule": "ssrf",
+   "title": "Server-side request forgery",
+   "category": "security",
+   "severity": "high",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 125,
+   "url": null,
+   "business_impact": "Attackers can reach internal services and cloud metadata endpoints through the server.",
+   "recommendation": "Allowlist destination hosts, block private and link-local ranges, and disable redirects."
+  },
+  {
+   "id": "CS-008",
+   "rule": "personal_log",
+   "title": "Personal or secret data in logs",
+   "category": "privacy",
+   "severity": "high",
+   "confidence": "medium",
+   "source": "github",
+   "file": "exploits/03_bruteforce.py",
+   "line": 28,
+   "url": null,
+   "business_impact": "Staff and systems with log access can see customer details or passwords.",
+   "recommendation": "Omit or mask the field. Log an opaque event id instead and test log redaction."
+  },
+  {
+   "id": "CS-009",
+   "rule": "template_unescaped",
+   "title": "Template output with escaping disabled",
+   "category": "security",
+   "severity": "high",
+   "confidence": "medium",
+   "source": "github",
+   "file": "mcp_server/widgets/out/vuln-list.html",
+   "line": 233,
+   "url": null,
+   "business_impact": "Any user-influenced value at this location renders as active HTML.",
+   "recommendation": "Remove the unescaped output or sanitise with an allowlist HTML sanitiser."
+  },
+  {
+   "id": "CS-010",
+   "rule": "csrf_missing",
+   "title": "State-changing forms without CSRF protection",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 5,
+   "url": null,
+   "business_impact": "Another site can submit actions such as transfers on behalf of a signed-in user.",
+   "recommendation": "Enable CSRF protection (Flask-WTF CSRFProtect) and SameSite cookies."
+  },
+  {
+   "id": "CS-011",
+   "rule": "weak_hash",
+   "title": "Weak hash algorithm (MD5/SHA-1)",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 10,
+   "url": null,
+   "business_impact": "Password hashes can be cracked offline in seconds if the database leaks.",
+   "recommendation": "Use argon2, bcrypt or scrypt for passwords and SHA-256 or better elsewhere."
+  },
+  {
+   "id": "CS-012",
+   "rule": "no_login_rate_limit",
+   "title": "Login without brute-force protection",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 15,
+   "url": null,
+   "business_impact": "Passwords can be guessed or stuffed from breached lists at high speed.",
+   "recommendation": "Add rate limiting (for example Flask-Limiter), lockout with backoff and MFA."
+  },
+  {
+   "id": "CS-013",
+   "rule": "unchecked_db_result",
+   "title": "Database result used without a None check",
+   "category": "bugs",
+   "severity": "medium",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 78,
+   "url": null,
+   "business_impact": "A missing row raises TypeError and returns a server error instead of a handled response.",
+   "recommendation": "Check the result for None and return a 404 or validation error."
+  },
+  {
+   "id": "CS-014",
+   "rule": "reflected_xss",
+   "title": "Reflected cross-site scripting",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "high",
+   "source": "github",
+   "file": "app.py",
+   "line": 110,
+   "url": null,
+   "business_impact": "Attackers can run scripts in a victim's browser and steal sessions or data.",
+   "recommendation": "Render through an auto-escaping template or escape with markupsafe.escape."
+  },
+  {
+   "id": "CS-015",
+   "rule": "debug_mode",
+   "title": "Debug mode enabled in source",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 134,
+   "url": null,
+   "business_impact": "Debug pages reveal internals and the Werkzeug console can execute code.",
+   "recommendation": "Default debugging to false and set it from the environment only in development."
+  },
+  {
+   "id": "CS-016",
+   "rule": "weak_hash",
+   "title": "Weak hash algorithm (MD5/SHA-1)",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "high",
+   "source": "github",
+   "file": "database.py",
+   "line": 47,
+   "url": null,
+   "business_impact": "Password hashes can be cracked offline in seconds if the database leaks.",
+   "recommendation": "Use argon2, bcrypt or scrypt for passwords and SHA-256 or better elsewhere."
+  },
+  {
+   "id": "CS-017",
+   "rule": "weak_hash",
+   "title": "Weak hash algorithm (MD5/SHA-1)",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "high",
+   "source": "github",
+   "file": "exploits/08_crack_hashes.py",
+   "line": 31,
+   "url": null,
+   "business_impact": "Password hashes can be cracked offline in seconds if the database leaks.",
+   "recommendation": "Use argon2, bcrypt or scrypt for passwords and SHA-256 or better elsewhere."
+  },
+  {
+   "id": "CS-018",
+   "rule": "form_without_csrf",
+   "title": "POST form without CSRF token",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "medium",
+   "source": "github",
+   "file": "templates/import.html",
+   "line": 7,
+   "url": null,
+   "business_impact": "Cross-site requests can submit this form for signed-in users.",
+   "recommendation": "Add a CSRF token (csrf_token()) to every state-changing form."
+  },
+  {
+   "id": "CS-019",
+   "rule": "form_without_csrf",
+   "title": "POST form without CSRF token",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "medium",
+   "source": "github",
+   "file": "templates/login.html",
+   "line": 8,
+   "url": null,
+   "business_impact": "Cross-site requests can submit this form for signed-in users.",
+   "recommendation": "Add a CSRF token (csrf_token()) to every state-changing form."
+  },
+  {
+   "id": "CS-020",
+   "rule": "form_without_csrf",
+   "title": "POST form without CSRF token",
+   "category": "security",
+   "severity": "medium",
+   "confidence": "medium",
+   "source": "github",
+   "file": "templates/transfer.html",
+   "line": 10,
+   "url": null,
+   "business_impact": "Cross-site requests can submit this form for signed-in users.",
+   "recommendation": "Add a CSRF token (csrf_token()) to every state-changing form."
+  },
+  {
+   "id": "CS-021",
+   "rule": "error_detail_exposure",
+   "title": "Exception message returned to clients",
+   "category": "security",
+   "severity": "low",
+   "confidence": "medium",
+   "source": "github",
+   "file": "app.py",
+   "line": 112,
+   "url": null,
+   "business_impact": "Error messages can leak SQL, paths or connection strings.",
+   "recommendation": "Return a generic message and log the details server-side."
+  },
+  {
+   "id": "CS-022",
+   "rule": "floating_dependency",
+   "title": "Unbounded dependency version",
+   "category": "dependencies",
+   "severity": "low",
+   "confidence": "high",
+   "source": "github",
+   "file": "mcp_server/pyproject.toml",
+   "line": 8,
+   "url": null,
+   "business_impact": "Fresh installs can pull a different, possibly compromised, release.",
+   "recommendation": "Pin versions and commit a lockfile. Enforce reproducible installs in CI."
+  },
+  {
+   "id": "CS-023",
+   "rule": "floating_dependency",
+   "title": "Unbounded dependency version",
+   "category": "dependencies",
+   "severity": "low",
+   "confidence": "high",
+   "source": "github",
+   "file": "mcp_server/pyproject.toml",
+   "line": 10,
+   "url": null,
+   "business_impact": "Fresh installs can pull a different, possibly compromised, release.",
+   "recommendation": "Pin versions and commit a lockfile. Enforce reproducible installs in CI."
+  },
+  {
+   "id": "CS-024",
+   "rule": "floating_dependency",
+   "title": "Unbounded dependency version",
+   "category": "dependencies",
+   "severity": "low",
+   "confidence": "high",
+   "source": "github",
+   "file": "mcp_server/pyproject.toml",
+   "line": 11,
+   "url": null,
+   "business_impact": "Fresh installs can pull a different, possibly compromised, release.",
+   "recommendation": "Pin versions and commit a lockfile. Enforce reproducible installs in CI."
+  },
+  {
+   "id": "CS-025",
+   "rule": "floating_dependency",
+   "title": "Unbounded dependency version",
+   "category": "dependencies",
+   "severity": "low",
+   "confidence": "high",
+   "source": "github",
+   "file": "requirements.txt",
+   "line": 3,
+   "url": null,
+   "business_impact": "Fresh installs can pull a different, possibly compromised, release.",
+   "recommendation": "Pin versions and commit a lockfile. Enforce reproducible installs in CI."
+  }
+ ],
+ "threats": [
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Database compromise through injection",
+   "finding_ids": [
+    "CS-001"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Customer records and credentials could be extracted or altered.",
+   "consequences": "Attackers could read, change or delete database records and bypass login.",
+   "controls": "Use parameterised queries (cursor.execute(sql, params)) or an ORM. Never format input into SQL.",
+   "confidence": "low",
+   "severity": "critical",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Remote code execution",
+   "finding_ids": [
+    "CS-002"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Serialized payloads could run attacker code on the server.",
+   "consequences": "Crafted payloads execute arbitrary code during deserialization.",
+   "controls": "Use JSON or yaml.safe_load for untrusted data. Sign and verify any serialized state.",
+   "confidence": "low",
+   "severity": "critical",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Credential leak and account takeover",
+   "finding_ids": [
+    "CS-003"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Leaked keys could be used to sign sessions or access backing services.",
+   "consequences": "Anyone with repository access, or a leaked copy, gets working credentials.",
+   "controls": "Move the value to a secret manager or environment variable, rotate it, and purge it from history.",
+   "confidence": "low",
+   "severity": "high",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Customer data enumeration",
+   "finding_ids": [
+    "CS-004"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Sequential ids make bulk scraping of other users' data easy.",
+   "consequences": "Users could view or change other customers' records by changing the id.",
+   "controls": "Scope the query to the current user (WHERE id=? AND user_id=?) or check ownership before returning data.",
+   "confidence": "low",
+   "severity": "high",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Business logic abuse",
+   "finding_ids": [
+    "CS-005"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Negative or extreme values could move money, stock or credits in unintended ways.",
+   "consequences": "Negative, zero or huge values can break business rules such as balances, prices or quantities.",
+   "controls": "Validate range and type on the server before use, and add tests for negative and boundary values.",
+   "confidence": "low",
+   "severity": "high",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Unauthorized administrative access",
+   "finding_ids": [
+    "CS-006"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Anyone who finds the URL could read or change privileged data.",
+   "consequences": "Any visitor could reach administrative data or actions.",
+   "controls": "Require authentication and a role check (decorator or middleware) on every privileged route.",
+   "confidence": "low",
+   "severity": "high",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Cloud credential theft via SSRF",
+   "finding_ids": [
+    "CS-007"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Requests to metadata endpoints could leak cloud credentials.",
+   "consequences": "Attackers can reach internal services and cloud metadata endpoints through the server.",
+   "controls": "Allowlist destination hosts, block private and link-local ranges, and disable redirects.",
+   "confidence": "low",
+   "severity": "high",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm data classification, redaction, retention and permissions.",
+   "monitor": "Unexpected log exports or access outside approved roles.",
+   "name": "Customer data exposure through logs",
+   "finding_ids": [
+    "CS-008"
+   ],
+   "assets": [
+    "exploits/03_bruteforce.py"
+   ],
+   "likelihood": "medium",
+   "impact": "If these fields contain personal data, excessive log access or long retention could expose customer information.",
+   "consequences": "Staff and systems with log access can see customer details or passwords.",
+   "controls": "Omit or mask the field. Log an opaque event id instead and test log redaction.",
+   "confidence": "low",
+   "severity": "high",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Session hijacking through XSS",
+   "finding_ids": [
+    "CS-009"
+   ],
+   "assets": [
+    "mcp_server/widgets/out/vuln-list.html"
+   ],
+   "likelihood": "medium",
+   "impact": "Stored or reflected markup could run scripts in users' browsers.",
+   "consequences": "Any user-influenced value at this location renders as active HTML.",
+   "controls": "Remove the unescaped output or sanitise with an allowlist HTML sanitiser.",
+   "confidence": "low",
+   "severity": "high",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Unwanted actions on behalf of users",
+   "finding_ids": [
+    "CS-010"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "A malicious page could trigger transfers or settings changes.",
+   "consequences": "Another site can submit actions such as transfers on behalf of a signed-in user.",
+   "controls": "Enable CSRF protection (Flask-WTF CSRFProtect) and SameSite cookies.",
+   "confidence": "low",
+   "severity": "medium",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Offline password cracking",
+   "finding_ids": [
+    "CS-011",
+    "CS-016",
+    "CS-017"
+   ],
+   "assets": [
+    "app.py",
+    "database.py",
+    "exploits/08_crack_hashes.py"
+   ],
+   "likelihood": "medium",
+   "impact": "A leaked user table could reveal most passwords quickly.",
+   "consequences": "Password hashes can be cracked offline in seconds if the database leaks.",
+   "controls": "Use argon2, bcrypt or scrypt for passwords and SHA-256 or better elsewhere.",
+   "confidence": "low",
+   "severity": "medium",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Credential stuffing",
+   "finding_ids": [
+    "CS-012"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Automated logins with breached passwords could take over accounts.",
+   "consequences": "Passwords can be guessed or stuffed from breached lists at high speed.",
+   "controls": "Add rate limiting (for example Flask-Limiter), lockout with backoff and MFA.",
+   "confidence": "low",
+   "severity": "medium",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Database result used without a None check",
+   "finding_ids": [
+    "CS-013"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "A missing row raises TypeError and returns a server error instead of a handled response.",
+   "consequences": "A missing row raises TypeError and returns a server error instead of a handled response.",
+   "controls": "Check the result for None and return a 404 or validation error.",
+   "confidence": "low",
+   "severity": "medium",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Session hijacking through XSS",
+   "finding_ids": [
+    "CS-014"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "Injected scripts could steal sessions or perform actions as the user.",
+   "consequences": "Attackers can run scripts in a victim's browser and steal sessions or data.",
+   "controls": "Render through an auto-escaping template or escape with markupsafe.escape.",
+   "confidence": "low",
+   "severity": "medium",
+   "origin": "rule"
+  },
+  {
+   "review": "Verify effective production settings independently of source defaults.",
+   "monitor": "Debug responses and unexpected configuration changes.",
+   "name": "Disclosure of internal diagnostics",
+   "finding_ids": [
+    "CS-015"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "medium",
+   "impact": "If debug settings reach production, error pages could reveal internal information.",
+   "consequences": "Debug pages reveal internals and the Werkzeug console can execute code.",
+   "controls": "Default debugging to false and set it from the environment only in development.",
+   "confidence": "low",
+   "severity": "medium",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Unwanted actions on behalf of users",
+   "finding_ids": [
+    "CS-018",
+    "CS-019",
+    "CS-020"
+   ],
+   "assets": [
+    "templates/import.html",
+    "templates/login.html",
+    "templates/transfer.html"
+   ],
+   "likelihood": "medium",
+   "impact": "A malicious page could submit this form for the user.",
+   "consequences": "Cross-site requests can submit this form for signed-in users.",
+   "controls": "Add a CSRF token (csrf_token()) to every state-changing form.",
+   "confidence": "low",
+   "severity": "medium",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm the observation and review the proposed control with the owner.",
+   "monitor": "Repeat observations in future reviews and evidence of remediation.",
+   "name": "Exception message returned to clients",
+   "finding_ids": [
+    "CS-021"
+   ],
+   "assets": [
+    "app.py"
+   ],
+   "likelihood": "low",
+   "impact": "Error messages can leak SQL, paths or connection strings.",
+   "consequences": "Error messages can leak SQL, paths or connection strings.",
+   "controls": "Return a generic message and log the details server-side.",
+   "confidence": "low",
+   "severity": "low",
+   "origin": "rule"
+  },
+  {
+   "review": "Confirm lockfiles and release approval controls.",
+   "monitor": "Unplanned package version changes and build failures.",
+   "name": "Unexpected software supply chain changes",
+   "finding_ids": [
+    "CS-022",
+    "CS-023",
+    "CS-024",
+    "CS-025"
+   ],
+   "assets": [
+    "mcp_server/pyproject.toml",
+    "requirements.txt"
+   ],
+   "likelihood": "low",
+   "impact": "If an unreviewed dependency update enters a build, application behavior or availability could change.",
+   "consequences": "Fresh installs can pull a different, possibly compromised, release.",
+   "controls": "Pin versions and commit a lockfile. Enforce reproducible installs in CI.",
+   "confidence": "low",
+   "severity": "low",
+   "origin": "rule"
+  }
+ ],
+ "answers": [
+  {
+   "agent": "Test planning",
+   "ids": [
+    "CS-001",
+    "CS-002",
+    "CS-003",
+    "CS-004",
+    "CS-005",
+    "CS-006",
+    "CS-007",
+    "CS-008"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-001",
+      "scenario": "Call the query builder with a synthetic fixture name containing a quote character against an in-memory database seeded with a few fake rows.",
+      "expected_result": "The input is treated as literal text and no extra rows are returned."
+     },
+     {
+      "finding_id": "CS-002",
+      "scenario": "Pass a synthetic serialized fixture that names an unexpected object type to the loading routine in a test harness.",
+      "expected_result": "The loader rejects the payload with a validation error and no unexpected object is created."
+     },
+     {
+      "finding_id": "CS-003",
+      "scenario": "Run a secret-scan step in CI over the source fixture and load the configuration with a test environment variable set.",
+      "expected_result": "The setting is read from the environment and the scan reports no literal credential in the source."
+     },
+     {
+      "finding_id": "CS-004",
+      "scenario": "Request a record owned by fake user B while authenticated as fake user A, using an in-memory store with two synthetic accounts.",
+      "expected_result": "The request is denied and no data belonging to user B is returned."
+     },
+     {
+      "finding_id": "CS-005",
+      "scenario": "Call the numeric handler with synthetic fixture values such as a negative number, zero, a very large number and non-numeric text.",
+      "expected_result": "Each invalid value is rejected with a validation error and no balance or state changes."
+     },
+     {
+      "finding_id": "CS-006",
+      "scenario": "Call the protected operation with a synthetic fixture session that lacks the required role, using a local test client.",
+      "expected_result": "The response is an authorization failure and the protected action is not performed."
+     },
+     {
+      "finding_id": "CS-007",
+      "scenario": "Give the outbound fetch function synthetic fixture addresses that point to loopback and private ranges, with the network layer stubbed out.",
+      "expected_result": "The function refuses these destinations and the stubbed network layer records no outgoing request."
+     },
+     {
+      "finding_id": "CS-008",
+      "scenario": "Run the logging routine with a synthetic user record containing fake personal fields and capture the output in memory.",
+      "expected_result": "The captured log output contains no personal field values, only masked or omitted entries."
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Test planning",
+   "ids": [
+    "CS-009",
+    "CS-010",
+    "CS-011",
+    "CS-012",
+    "CS-013",
+    "CS-014",
+    "CS-015",
+    "CS-016"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-009",
+      "scenario": "Render the template with a synthetic fixture value containing angle brackets and quote characters.",
+      "expected_result": "The output contains the escaped characters and no raw markup from the input."
+     },
+     {
+      "finding_id": "CS-010",
+      "scenario": "Send a state-changing request from a local test client without a valid anti-forgery token against a test server.",
+      "expected_result": "The request is rejected with a forbidden status and no state change is recorded."
+     },
+     {
+      "finding_id": "CS-011",
+      "scenario": "Hash a synthetic fixture password with the password routine and inspect the stored value format in a unit test.",
+      "expected_result": "The stored value uses a salted, slow password hashing scheme and not a fast legacy digest."
+     },
+     {
+      "finding_id": "CS-012",
+      "scenario": "Submit many failed login attempts for one synthetic account to a local test server within a short window.",
+      "expected_result": "After the configured threshold the server returns a throttling response and further attempts are blocked."
+     },
+     {
+      "finding_id": "CS-013",
+      "scenario": "Call the data access function against an in-memory database fixture where the lookup returns no row.",
+      "expected_result": "The function returns a clear not-found result and does not raise an unhandled error."
+     },
+     {
+      "finding_id": "CS-014",
+      "scenario": "Request the page on a local test server with a synthetic query value containing angle brackets and capture the response body.",
+      "expected_result": "The response body contains the escaped characters and no unescaped markup from the query value."
+     },
+     {
+      "finding_id": "CS-015",
+      "scenario": "Load a settings file fixture for the production profile and read the debug flag.",
+      "expected_result": "The debug flag is off and the interactive debugger is not enabled."
+     },
+     {
+      "finding_id": "CS-016",
+      "scenario": "Hash a second synthetic fixture value through this code path and parse the stored result in a unit test.",
+      "expected_result": "The stored value uses a salted, slow password hashing scheme and not a fast legacy digest."
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Test planning",
+   "ids": [
+    "CS-017",
+    "CS-018",
+    "CS-019",
+    "CS-020",
+    "CS-021",
+    "CS-022",
+    "CS-023",
+    "CS-024"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-017",
+      "scenario": "Hash a third synthetic fixture value through this code path and parse the stored result in a unit test.",
+      "expected_result": "The stored value uses a salted, slow password hashing scheme and not a fast legacy digest."
+     },
+     {
+      "finding_id": "CS-018",
+      "scenario": "Render the first form template with a local test client and also post it back without an anti-forgery token.",
+      "expected_result": "The rendered form contains a token field and the tokenless post is rejected."
+     },
+     {
+      "finding_id": "CS-019",
+      "scenario": "Render the second form template with a local test client and also post it back without an anti-forgery token.",
+      "expected_result": "The rendered form contains a token field and the tokenless post is rejected."
+     },
+     {
+      "finding_id": "CS-020",
+      "scenario": "Render the third form template with a local test client and also post it back without an anti-forgery token.",
+      "expected_result": "The rendered form contains a token field and the tokenless post is rejected."
+     },
+     {
+      "finding_id": "CS-021",
+      "scenario": "Trigger a synthetic internal failure in the handler using a stubbed dependency and capture the response body from a local test client.",
+      "expected_result": "The response shows a generic error message and contains no stack trace or internal detail."
+     },
+     {
+      "finding_id": "CS-022",
+      "scenario": "Parse the first dependency manifest fixture and check the version specifier of the flagged package.",
+      "expected_result": "The package is pinned to an exact version or a bounded range rather than an open-ended one."
+     },
+     {
+      "finding_id": "CS-023",
+      "scenario": "Parse the second dependency manifest fixture and check the version specifier of the flagged package.",
+      "expected_result": "The package is pinned to an exact version or a bounded range rather than an open-ended one."
+     },
+     {
+      "finding_id": "CS-024",
+      "scenario": "Parse the third dependency manifest fixture and check the version specifier of the flagged package.",
+      "expected_result": "The package is pinned to an exact version or a bounded range rather than an open-ended one."
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Test planning",
+   "ids": [
+    "CS-025"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-025",
+      "scenario": "Parse the dependency manifest fixture and check the version specifier of the flagged package.",
+      "expected_result": "The package is pinned to an exact version or a bounded range rather than an open-ended one."
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Functional review",
+   "ids": [
+    "CS-005",
+    "CS-013"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-005",
+      "assessment": "A negative, zero, very large or non-numeric value can reach the numeric logic and produce wrong results or errors. Because this is user-facing input handling, normal users could hit this boundary.",
+      "preventive_control": "Validate the type and allowed range at the entry point and reject bad values with a clear error message.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-013",
+      "assessment": "When the database lookup finds no matching row, the code uses the empty result anyway. This can crash the request or act on the wrong record.",
+      "preventive_control": "Check for None or an empty result before using it, and return a clear not-found response.",
+      "likelihood": "medium"
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Security review",
+   "ids": [
+    "CS-001",
+    "CS-002",
+    "CS-003",
+    "CS-004",
+    "CS-006",
+    "CS-007",
+    "CS-009",
+    "CS-010"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-001",
+      "assessment": "The label suggests database queries may be built from untrusted input, which could let attackers alter data access. This is a critical-class weakness, though deployment is not inferred.",
+      "preventive_control": "Use parameterized queries everywhere and review the data-access configuration. Validate with a unit test that feeds quote and comment characters and expects them to be treated as literal text.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-002",
+      "assessment": "The label suggests data may be deserialized with a loader that can instantiate arbitrary objects, which could allow code execution. This is a critical-class weakness, though real exposure is not verified.",
+      "preventive_control": "Replace the loader with JSON validated against a schema, or a safe loader. Validate in staging by confirming that unexpected object types are rejected.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-003",
+      "assessment": "A credential appears to be stored directly in source, so anyone with repository access could reuse it. The value is not repeated here.",
+      "preventive_control": "Rotate the credential first, then move it to a secret manager and add a pre-commit secret scan. Validate by running the scan against the repository history and confirming no findings remain.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-004",
+      "assessment": "Object references may be accepted without checking that the caller owns the object, which could expose other users' records. Confidence in this label is medium.",
+      "preventive_control": "Add an object-level ownership check on every request that takes an identifier. Validate in staging by requesting another test user's object and expecting a denial.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-006",
+      "assessment": "Some routes may lack an authorization check, so unprivileged users might reach protected functions. Confidence in this label is medium.",
+      "preventive_control": "Apply deny-by-default authorization and review each route's required role. Validate with a test that calls each protected route as a low-privilege user and expects a refusal.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-007",
+      "assessment": "The application may fetch user-supplied destinations, which could let requests reach internal services or cloud metadata addresses. This is a high-severity class of weakness.",
+      "preventive_control": "Allow-list permitted destinations and block private and metadata ranges after DNS resolution. Validate in staging by submitting an internal address and expecting rejection.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-009",
+      "assessment": "A template may output values without escaping, which could allow script injection into pages. Confidence in this label is medium.",
+      "preventive_control": "Keep auto-escaping on and remove any unescaped output of untrusted values. Validate with a unit test that renders angle-bracket characters and expects them encoded.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-010",
+      "assessment": "State-changing requests may not require an anti-forgery token, so a malicious page could trigger actions for a logged-in user. Severity is medium.",
+      "preventive_control": "Require CSRF tokens on all state-changing requests and review cookie same-site settings. Validate in staging by sending a request without a token and expecting rejection.",
+      "likelihood": "medium"
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Security review",
+   "ids": [
+    "CS-011",
+    "CS-012",
+    "CS-014",
+    "CS-015",
+    "CS-016",
+    "CS-017",
+    "CS-018",
+    "CS-019"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-011",
+      "assessment": "A fast, weak hash appears to be in use, which makes stolen hashes easier to crack. Severity is medium.",
+      "preventive_control": "Use argon2, bcrypt or scrypt for passwords and review where hashes are stored. Validate with a unit test confirming new hashes use the stronger algorithm.",
+      "likelihood": "low"
+     },
+     {
+      "finding_id": "CS-012",
+      "assessment": "Login attempts may not be rate limited, which makes repeated password guessing easier. Confidence in this label is medium.",
+      "preventive_control": "Add per-account and per-address rate limiting with lockout or backoff. Validate in staging by sending repeated failed logins and expecting throttling.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-014",
+      "assessment": "User input may be written back into a page without encoding, which could allow script injection in a visitor's browser. Severity is medium.",
+      "preventive_control": "Apply context-aware output encoding and keep auto-escaping on. Validate with a unit test that submits angle-bracket characters and expects them encoded in the response.",
+      "likelihood": "low"
+     },
+     {
+      "finding_id": "CS-015",
+      "assessment": "Debug mode may be enabled, which can expose internal details or interactive tools if it reaches production. Deployment is not inferred.",
+      "preventive_control": "Review configuration so debug is off outside development, driven by an environment setting. Validate in staging by triggering an error and confirming only a generic page appears.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-016",
+      "assessment": "A fast, weak hash appears to be in use, which makes stolen hashes easier to crack. Severity is medium.",
+      "preventive_control": "Use argon2, bcrypt or scrypt for passwords and review where hashes are stored. Validate with a unit test confirming new hashes use the stronger algorithm.",
+      "likelihood": "low"
+     },
+     {
+      "finding_id": "CS-017",
+      "assessment": "A fast, weak hash appears to be in use, which makes stolen hashes easier to crack. Severity is medium.",
+      "preventive_control": "Use argon2, bcrypt or scrypt for passwords and review where hashes are stored. Validate with a unit test confirming new hashes use the stronger algorithm.",
+      "likelihood": "low"
+     },
+     {
+      "finding_id": "CS-018",
+      "assessment": "A form appears to submit without an anti-forgery token, so a malicious page might trigger the action for a logged-in user. Confidence in this label is medium.",
+      "preventive_control": "Add a CSRF token to the form and verify it on the server. Validate in staging by submitting the form without a token and expecting rejection.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-019",
+      "assessment": "A form appears to submit without an anti-forgery token, so a malicious page might trigger the action for a logged-in user. Confidence in this label is medium.",
+      "preventive_control": "Add a CSRF token to the form and verify it on the server. Validate in staging by submitting the form without a token and expecting rejection.",
+      "likelihood": "medium"
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Security review",
+   "ids": [
+    "CS-020",
+    "CS-021",
+    "CS-022",
+    "CS-023",
+    "CS-024",
+    "CS-025"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-020",
+      "assessment": "A form appears to submit without an anti-forgery token, so a malicious page might trigger the action for a logged-in user. Confidence in this label is medium.",
+      "preventive_control": "Add a CSRF token to the form and verify it on the server. Validate in staging by submitting the form without a token and expecting rejection.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-021",
+      "assessment": "Error responses may reveal internal details that help someone learn about the system. Severity is low.",
+      "preventive_control": "Return generic error messages to users and log details server-side only. Validate in staging by triggering an error and confirming the response contains no internal information.",
+      "likelihood": "low"
+     },
+     {
+      "finding_id": "CS-022",
+      "assessment": "A dependency version is not pinned, so builds may silently pick up unreviewed or vulnerable releases. Severity is low.",
+      "preventive_control": "Pin exact versions with a lockfile and enable dependency alerts. Validate by running a clean install and confirming the resolved versions match the lockfile.",
+      "likelihood": "low"
+     },
+     {
+      "finding_id": "CS-023",
+      "assessment": "A dependency version is not pinned, so builds may silently pick up unreviewed or vulnerable releases. Severity is low.",
+      "preventive_control": "Pin exact versions with a lockfile and enable dependency alerts. Validate by running a clean install and confirming the resolved versions match the lockfile.",
+      "likelihood": "low"
+     },
+     {
+      "finding_id": "CS-024",
+      "assessment": "A dependency version is not pinned, so builds may silently pick up unreviewed or vulnerable releases. Severity is low.",
+      "preventive_control": "Pin exact versions with a lockfile and enable dependency alerts. Validate by running a clean install and confirming the resolved versions match the lockfile.",
+      "likelihood": "low"
+     },
+     {
+      "finding_id": "CS-025",
+      "assessment": "A dependency version is not pinned, so builds may silently pick up unreviewed or vulnerable releases. Severity is low.",
+      "preventive_control": "Pin exact versions with a lockfile and enable dependency alerts. Validate by running a clean install and confirming the resolved versions match the lockfile.",
+      "likelihood": "low"
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Privacy review",
+   "ids": [
+    "CS-008"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-008",
+      "assessment": "A rule label indicates personal data may be written to logs, which usually have weaker access control and longer retention than primary data stores. Personal data may be involved, so this may require review under applicable law.",
+      "preventive_control": "This sprint, mask or drop personal fields from log statements, log opaque IDs instead, and shorten log retention. Restrict log access to the people who need it.",
+      "likelihood": "medium"
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Threat assessment",
+   "ids": [
+    "CS-001",
+    "CS-002",
+    "CS-003",
+    "CS-004",
+    "CS-005",
+    "CS-006",
+    "CS-007",
+    "CS-008"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-001",
+      "assessment": "If an outsider can influence database queries through user input, then customer records could be stolen, leading to breach notification costs, fines and lost customer trust. Likelihood is high because the flaw is critical and flagged with high confidence.",
+      "preventive_control": "Use parameterized queries everywhere and alert on unusual database error rates or query volumes.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-002",
+      "assessment": "If untrusted data is rebuilt into objects by the application, then an attacker could run their own code on the server, causing downtime and expensive incident response. This is a critical, high-confidence label on input-handling code.",
+      "preventive_control": "Replace native object deserialization with a plain data format and strict schema validation, and alert on deserialization errors.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-003",
+      "assessment": "If a secret embedded in the source code is exposed through a repository, backup or shared build, then attackers could reuse it to access protected systems and data. The result could be fraud losses, breach notification and incident-response cost.",
+      "preventive_control": "Move secrets to a managed secret store, rotate the exposed values, and enable secret scanning in the repository.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-004",
+      "assessment": "If users can reach records by changing an identifier without an ownership check, then one customer could read another customer's data, leading to breach notification and loss of trust. Confidence is only medium, so the likelihood is estimated conservatively.",
+      "preventive_control": "Enforce object-level ownership checks on every record lookup and alert on one account requesting many different identifiers.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-005",
+      "assessment": "If numeric input is accepted without range and type checks, then invalid amounts or counts could corrupt business logic, causing fraud losses or downtime. The label is a bug-class issue with medium confidence.",
+      "preventive_control": "Validate numbers server-side for type, range and precision before use, and alert on rejected or out-of-range values.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-006",
+      "assessment": "If some actions are reachable without a permission check, then users could perform operations beyond their role, causing fraud losses, data exposure and loss of customer trust. Exposure depends on which routes lack the check.",
+      "preventive_control": "Apply a central deny-by-default authorization check to every sensitive route and alert on denied-access spikes.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-007",
+      "assessment": "If the server fetches addresses supplied by users without restriction, then an attacker could make it reach internal services and cloud metadata, leading to data theft and incident-response cost. Severity is high and confidence is high.",
+      "preventive_control": "Allow outbound requests only to an approved destination list and block internal address ranges, with alerts on blocked attempts.",
+      "likelihood": "high"
+     },
+     {
+      "finding_id": "CS-008",
+      "assessment": "If personal data is written to application logs, then anyone with log access or a log leak could see customer details, creating privacy fines and trust damage. Likelihood depends on who can read the logs.",
+      "preventive_control": "Redact or omit personal fields from logs and restrict log access, with automated scanning of logs for personal data patterns.",
+      "likelihood": "medium"
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Threat assessment",
+   "ids": [
+    "CS-009",
+    "CS-010",
+    "CS-011",
+    "CS-012",
+    "CS-013",
+    "CS-014",
+    "CS-015",
+    "CS-018"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-009",
+      "assessment": "If page templates output user-supplied text without escaping, then attacker script could run in customers' browsers, enabling fraud or defacement and loss of trust. Confidence is medium, so likelihood is estimated moderately.",
+      "preventive_control": "Turn on automatic output escaping in templates and add a content security policy, monitoring for script-injection reports.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-010",
+      "assessment": "If state-changing requests are not protected against cross-site forgery, then a logged-in user could be tricked into unwanted actions, causing fraud losses and support cost. It needs a victim with an active session.",
+      "preventive_control": "Require anti-forgery tokens on all state-changing requests and use same-site session cookies.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-011",
+      "assessment": "If password hashes are stored with a weak algorithm and the database is ever exposed, then passwords could be recovered quickly, leading to account takeover and breach notification. This needs an existing data leak first.",
+      "preventive_control": "Use a slow, salted password hashing algorithm such as a modern adaptive one and rehash users at next login.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-012",
+      "assessment": "If the login has no limit on attempts, then attackers could guess or reuse stolen passwords at scale, causing account takeover and fraud losses. Impact grows with how widely the login is exposed.",
+      "preventive_control": "Add per-account and per-address rate limiting with lockout, and alert on repeated authentication failures.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-013",
+      "assessment": "If a database result is used without checking that it exists, then unexpected input could crash requests, causing downtime and poor customer experience. This is a reliability issue rather than a direct data exposure.",
+      "preventive_control": "Check database results for empty values and return a controlled error, with alerts on rising server error rates.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-014",
+      "assessment": "If request input is reflected into a page without encoding, then a crafted link could run attacker script in a customer's browser, leading to session theft, fraud and loss of trust. The label has high confidence but requires a victim to follow the link.",
+      "preventive_control": "Encode all reflected output for its context and deploy a content security policy.",
+      "likelihood": "medium"
+     },
+     {
+      "finding_id": "CS-015",
+      "assessment": "If debug mode is enabled in a live environment, then error pages could reveal internal details or allow extra access, aiding attackers and raising incident-response cost. This depends on how the app is configured when deployed.",
+      "preventive_control": "Disable debug mode through environment-based configuration for production and check it in deployment gates.",
+      "likelihood": "low"
+     },
+     {
+      "finding_id": "CS-018",
+      "assessment": "If forms submit without anti-forgery tokens, then a logged-in user could be tricked into submitting unwanted changes, causing fraud losses and support cost. It requires an active session and a lured user.",
+      "preventive_control": "Add anti-forgery tokens to every form and verify them on the server, alerting on token validation failures.",
+      "likelihood": "medium"
+     }
+    ]
+   }
+  },
+  {
+   "agent": "Threat assessment",
+   "ids": [
+    "CS-021",
+    "CS-022"
+   ],
+   "answer": {
+    "items": [
+     {
+      "finding_id": "CS-021",
+      "assessment": "If error responses show internal details to users, then attackers could learn system structure and plan stronger attacks, raising incident-response cost. This is a defense-in-depth gap with low severity.",
+      "preventive_control": "Return generic error messages to users, log details privately, and monitor error-rate spikes.",
+      "likelihood": "low"
+     },
+     {
+      "finding_id": "CS-022",
+      "assessment": "If dependencies are allowed to float to any new version, then a compromised or breaking release could enter a build unnoticed, causing supply-chain compromise or downtime. Likelihood is low because it needs an upstream problem first.",
+      "preventive_control": "Pin dependency versions with a lock file and review updates through automated vulnerability scanning.",
+      "likelihood": "low"
+     }
+    ]
+   }
+  }
+ ]
+}
