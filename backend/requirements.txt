@@ -5,5 +5,5 @@ openai>=2,<4
 anthropic>=0.70,<1
 python-dotenv>=1,<2
 pydantic>=2.10,<3
-cryptography>=44
+cryptography>=44,<52
 pytest>=8,<10
